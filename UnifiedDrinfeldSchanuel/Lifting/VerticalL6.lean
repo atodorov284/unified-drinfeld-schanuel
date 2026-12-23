@@ -4,7 +4,6 @@ public import UnifiedDrinfeldSchanuel.Lifting.VerticalL5b
 public import TauCeti.Algebra.Field.Fin.Tuple
 public import TauCeti.Algebra.Group.Hom.Instances
 public import TauCeti.Algebra.Group.Hom.Lift
-public import TauCeti.Algebra.Group.Submonoid.Defs
 public import TauCeti.Algebra.MvPolynomial.Fin.Three
 public import TauCeti.Algebra.MvPolynomial.Fin.Two
 public import TauCeti.Algebra.MvPolynomial.Monomial
@@ -21,7 +20,6 @@ public import TauCeti.RingTheory.MvPowerSeries.Rename
 public import TauCeti.RingTheory.MvPowerSeries.Substitution
 public import TauCeti.RingTheory.Nullstellensatz
 public import TauCeti.RingTheory.RootsOfUnity.Basic
-public import TauCeti.RingTheory.Subring.Basic
 public import TauCeti.Topology.Order.OrderClosed
 import all TauCeti.RingTheory.PowerSeries.Restricted
 import all TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Basic

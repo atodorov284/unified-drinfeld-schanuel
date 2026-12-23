@@ -9,7 +9,6 @@ public import TauCeti.RingTheory.Affinoid.Continuity
 public import TauCeti.RingTheory.Affinoid.MaximalSpectrum
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Nullstellensatz
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Taylor
-public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.IntegrallyClosed
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.UniqueFactorization
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Jacobson
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.UniversalProperty
@@ -18,7 +17,6 @@ public import TauCeti.Algebra.Group.ForwardDiff
 public import TauCeti.Algebra.Group.Hom.Instances
 public import TauCeti.Algebra.Group.Hom.Lift
 public import TauCeti.Algebra.Group.Pow
-public import TauCeti.Algebra.Group.Submonoid.Defs
 public import TauCeti.Algebra.GroupWithZero.Irreducible
 public import TauCeti.Algebra.Module.LinearMap.FiniteRank
 public import TauCeti.Algebra.Module.Torsion.Finite
@@ -28,13 +26,10 @@ public import TauCeti.Algebra.MvPolynomial.Fin.Two
 public import TauCeti.Algebra.MvPolynomial.HasseDeriv.Basic
 public import TauCeti.Algebra.MvPolynomial.Monomial
 public import TauCeti.Algebra.Order.AbsoluteValue.Basic
-public import TauCeti.Algebra.Order.AbsoluteValue.FractionRing
 public import TauCeti.Algebra.Polynomial.AlgebraMap
 public import TauCeti.Algebra.Ring.Submonoid
-public import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 public import TauCeti.Analysis.Asymptotics.Lemmas
 public import TauCeti.Analysis.Normed.Algebra.AutomaticContinuity.Basic
-public import TauCeti.Analysis.Normed.Group.BallSphere
 public import TauCeti.Analysis.Normed.Group.NullFamily
 public import TauCeti.Analysis.Normed.Group.OpenMapping
 public import TauCeti.Analysis.Normed.Group.Quotient
@@ -89,7 +84,6 @@ public import TauCeti.RingTheory.Huber.Normed
 public import TauCeti.RingTheory.Huber.OpenIdeal
 public import TauCeti.RingTheory.Huber.OpenMapping
 public import TauCeti.RingTheory.Huber.PowerBounded
-public import TauCeti.RingTheory.Huber.Reduction
 public import TauCeti.RingTheory.Huber.Restricted.GaussNorm
 public import TauCeti.RingTheory.Huber.Restricted.PowerSeries
 public import TauCeti.RingTheory.Huber.RingOfDefinition
@@ -136,10 +130,8 @@ public import TauCeti.RingTheory.MvPowerSeries.Order
 public import TauCeti.RingTheory.MvPowerSeries.Rename
 public import TauCeti.RingTheory.MvPowerSeries.Rescale
 public import TauCeti.RingTheory.MvPowerSeries.Substitution
-public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.BoundedEval
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.ClosedIdeal
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Coefficients
-public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.FractionField
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Groebner
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Iterate
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.KrullDimension
@@ -151,8 +143,6 @@ public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Norm
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Sum
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Polynomial
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Radius
-public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Reduction
-public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Rescale
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Rueckert
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Subst
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Sum
@@ -175,15 +165,12 @@ public import TauCeti.RingTheory.PowerSeries.Weierstrass.Polynomial
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Preparation
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Quotient
 public import TauCeti.RingTheory.RootsOfUnity.Basic
-public import TauCeti.RingTheory.Spectrum.Maximal.Topology
-public import TauCeti.RingTheory.Subring.Basic
 public import TauCeti.RingTheory.Subsemiring.SpanSingleton
 public import TauCeti.Topology.Algebra.Algebra.Basic
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.QuotientKerEquiv
 public import TauCeti.Topology.Algebra.Group.DenseRange
 public import TauCeti.Topology.Algebra.Group.FirstCountable
-public import TauCeti.Topology.Algebra.Group.LocallyConstant
 public import TauCeti.Topology.Algebra.Group.Pointwise
 public import TauCeti.Topology.Algebra.Group.Units
 public import TauCeti.Topology.Algebra.InfiniteSum.NeumannSeries
@@ -209,9 +196,7 @@ public import TauCeti.Topology.Algebra.Star.Completion
 public import TauCeti.Topology.Algebra.TopologicallyNilpotent.Basic
 public import TauCeti.Topology.Algebra.UniformRing
 public import TauCeti.Topology.Algebra.Valued.Integer
-public import TauCeti.Topology.Algebra.Valued.NormedValued
 public import TauCeti.Topology.Algebra.ZeroSequenceOfUnits
-public import TauCeti.Topology.ContinuousMap.LocallyConstant
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Basic
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Discrete
 public import TauCeti.Topology.Discrete
@@ -220,8 +205,6 @@ public import TauCeti.Topology.KrullDimension.ClosedCover
 public import TauCeti.Topology.KrullDimension.Irreducible
 public import TauCeti.Topology.KrullDimension.Local
 public import TauCeti.Topology.LiftTendstoCofinite
-public import TauCeti.Topology.LocallyConstant.Compact
-public import TauCeti.Topology.MetricSpace.Ultra.Completion
 public import TauCeti.Topology.Order.OrderClosed
 public import TauCeti.Topology.PureDimension
 import all TauCeti.RingTheory.Affinoid.SupSeminorm

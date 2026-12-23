@@ -7,7 +7,6 @@ public import TauCeti.Algebra.Group.ForwardDiff
 public import TauCeti.Algebra.Group.Hom.Instances
 public import TauCeti.Algebra.Group.Hom.Lift
 public import TauCeti.Algebra.Group.Pow
-public import TauCeti.Algebra.Group.Submonoid.Defs
 public import TauCeti.Algebra.GroupWithZero.Irreducible
 public import TauCeti.Algebra.Module.LinearMap.FiniteRank
 public import TauCeti.Algebra.Module.Torsion.Finite
@@ -111,8 +110,6 @@ public import TauCeti.RingTheory.PowerSeries.Weierstrass.Division
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Preparation
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Quotient
 public import TauCeti.RingTheory.RootsOfUnity.Basic
-public import TauCeti.RingTheory.Spectrum.Maximal.Topology
-public import TauCeti.RingTheory.Subring.Basic
 public import TauCeti.RingTheory.Subsemiring.SpanSingleton
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.QuotientKerEquiv
@@ -140,7 +137,6 @@ public import TauCeti.Topology.Algebra.OpenMapping.Henkel
 public import TauCeti.Topology.Algebra.OpenMapping.Sequence
 public import TauCeti.Topology.Algebra.Ring.Ideal
 public import TauCeti.Topology.Algebra.TopologicallyNilpotent.Basic
-public import TauCeti.Topology.Algebra.Valued.NormedValued
 public import TauCeti.Topology.Algebra.ZeroSequenceOfUnits
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Basic
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Discrete

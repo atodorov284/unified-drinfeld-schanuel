@@ -46,7 +46,7 @@ Denis (1995) proposed an analogue of Schanuel's conjecture for the Carlitz expon
 predicts that if $u_1, \ldots, u_n \in \mathbb{C}_\infty$ are linearly independent over $k$, then
 
 $$
-\mathrm{trdeg}_k\, k\bigl(u_1, \ldots, u_n, e_C(u_1), \ldots, e_C(u_n)\bigr) \geq n .
+\mathrm{trdeg}_k\thinspace k\bigl(u_1, \ldots, u_n, e_C(u_1), \ldots, e_C(u_n)\bigr) \geq n .
 $$
 
 Denis also proposed a strengthening in which the derivatives of $e_C$ with respect to $\theta$
@@ -57,7 +57,7 @@ powers of $w$. The strengthened conjecture (Pellarin, 2017, Conjecture 2.2) pred
 $u_1, \ldots, u_n$ as above,
 
 $$
-\mathrm{trdeg}_k\, k\bigl(u_i,\ e_C^{[a]}(u_i) : 1 \leq i \leq n,\ 0 \leq a \leq N\bigr) \geq (N + 1)\, n
+\mathrm{trdeg}_k\thinspace k\bigl(u_i,\ e_C^{[a]}(u_i) : 1 \leq i \leq n,\ 0 \leq a \leq N\bigr) \geq (N + 1)\thinspace n
 $$
 
 for $N = p - 1$. For orders below $p$, the ordinary derivatives with respect to $\theta$ differ
@@ -75,7 +75,7 @@ for the case without derivatives, which we extend to derivatives of every order.
 be linearly independent over $k$ and let $l_1, \ldots, l_n \geq 1$. Then
 
 $$
-\mathrm{trdeg}_k\, k\bigl(u_i,\ e_C^{[a]}(u_i) : 1 \leq i \leq n,\ 0 \leq a < l_i\bigr)
+\mathrm{trdeg}_k\thinspace k\bigl(u_i,\ e_C^{[a]}(u_i) : 1 \leq i \leq n,\ 0 \leq a < l_i\bigr)
 \geq l_1 + \cdots + l_n .
 $$
 
@@ -86,9 +86,9 @@ $N \geq 0$.
 be linearly independent over $k$ and let $p$ be the characteristic of $\mathbb{F}_q$. Then
 
 $$
-\mathrm{trdeg}_k\, k\bigl(u_1, \ldots, u_n, e_C(u_1), \ldots, e_C(u_n)\bigr) \geq n
+\mathrm{trdeg}_k\thinspace k\bigl(u_1, \ldots, u_n, e_C(u_1), \ldots, e_C(u_n)\bigr) \geq n
 \quad\text{and}\quad
-\mathrm{trdeg}_k\, k\bigl(u_i,\ e_C^{[a]}(u_i) : 1 \leq i \leq n,\ 0 \leq a < p\bigr) \geq p\, n .
+\mathrm{trdeg}_k\thinspace k\bigl(u_i,\ e_C^{[a]}(u_i) : 1 \leq i \leq n,\ 0 \leq a < p\bigr) \geq p\thinspace n .
 $$
 
 These are the cases $l_i = 1$ and $l_i = p$ of the theorem.

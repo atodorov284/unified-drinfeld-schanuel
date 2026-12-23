@@ -18,7 +18,7 @@ public import TauCeti.Algebra.Category.ModuleCat.Algebra
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.ProjectiveDimension
 public import TauCeti.Algebra.Category.ModuleCat.Ext.Basic
-public import TauCeti.Algebra.Category.ModuleCat.FiniteLength.Basic
+public import TauCeti.Algebra.Category.ModuleCat.FiniteLength
 public import TauCeti.Algebra.Category.ModuleCat.Projective.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Projective.Dimension
 public import TauCeti.Algebra.Category.ModuleCat.Projective.FiniteResolution
@@ -29,7 +29,6 @@ public import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
 public import TauCeti.Algebra.Field.Fin.Tuple
 public import TauCeti.Algebra.Group.Hom.Instances
 public import TauCeti.Algebra.Group.Hom.Lift
-public import TauCeti.Algebra.Group.Submonoid.Defs
 public import TauCeti.Algebra.Homology.ChainComplex.Exact
 public import TauCeti.Algebra.Homology.Ext.Basic
 public import TauCeti.Algebra.Homology.Ext.Equivalence
@@ -42,7 +41,6 @@ public import TauCeti.Algebra.Homology.ModuleCat.Minimal
 public import TauCeti.Algebra.Homology.ShortComplex.Biproduct
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 public import TauCeti.Algebra.Homology.ShortComplex.Splitting
-public import TauCeti.Algebra.Module.LocalizedModule.Map
 public import TauCeti.Algebra.Module.Projective.Complement
 public import TauCeti.Algebra.Module.Projective.LinearMap
 public import TauCeti.Algebra.Module.Projective.Quotient
@@ -96,17 +94,13 @@ public import TauCeti.CategoryTheory.ObjectProperty.Retract
 public import TauCeti.CategoryTheory.ObjectProperty.Syzygy
 public import TauCeti.CategoryTheory.Preadditive.Projective.Basic
 public import TauCeti.Data.ENat.Basic
-public import TauCeti.Data.Fin.Basic
 public import TauCeti.Data.Fin.Sum
-public import TauCeti.Data.Finset.Inversions
 public import TauCeti.Data.Finset.Sort
 public import TauCeti.Data.Finsupp.Fin
 public import TauCeti.Data.Finsupp.MonomialOrder.Basic
 public import TauCeti.Data.Finsupp.Order
 public import TauCeti.Data.Finsupp.Sum
 public import TauCeti.Data.Finsupp.Weight
-public import TauCeti.Data.Set.PowersetCard
-public import TauCeti.GroupTheory.Perm.Inversion
 public import TauCeti.GroupTheory.Torsion
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Contraction
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Grading
@@ -123,7 +117,6 @@ public import TauCeti.Order.Catenary
 public import TauCeti.Order.CompactlyGenerated
 public import TauCeti.Order.Filter.Cofinite.Lift
 public import TauCeti.Order.Filter.ZeroAndBoundedAtFilter
-public import TauCeti.Order.Hom.Basic
 public import TauCeti.Order.Hom.PowersetCard
 public import TauCeti.RingTheory.AdicCompletion.Noetherian
 public import TauCeti.RingTheory.Artinian.FiniteLength
@@ -196,7 +189,6 @@ public import TauCeti.RingTheory.RegularLocalRing.OfQuotient
 public import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 public import TauCeti.RingTheory.RootsOfUnity.Basic
 public import TauCeti.RingTheory.Spectrum.Prime.Point
-public import TauCeti.RingTheory.Subring.Basic
 public import TauCeti.Topology.Algebra.Module.Bounded
 public import TauCeti.Topology.Algebra.Module.Submodule
 public import TauCeti.Topology.Algebra.Nonarchimedean.Absorption

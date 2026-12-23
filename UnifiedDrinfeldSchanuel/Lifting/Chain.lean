@@ -6,7 +6,6 @@ public import UnifiedDrinfeldSchanuel.Varieties.DegreeFacts
 public import TauCeti.Algebra.Field.Fin.Tuple
 public import TauCeti.Algebra.Group.Hom.Instances
 public import TauCeti.Algebra.Group.Hom.Lift
-public import TauCeti.Algebra.Group.Submonoid.Defs
 public import TauCeti.Algebra.MvPolynomial.Fin.Three
 public import TauCeti.Algebra.MvPolynomial.Fin.Two
 public import TauCeti.Algebra.MvPolynomial.Monomial
@@ -33,7 +32,6 @@ public import TauCeti.RingTheory.MvPowerSeries.Rename
 public import TauCeti.RingTheory.MvPowerSeries.Substitution
 public import TauCeti.RingTheory.Nullstellensatz
 public import TauCeti.RingTheory.RootsOfUnity.Basic
-public import TauCeti.RingTheory.Subring.Basic
 public import TauCeti.Topology.Algebra.Module.Bounded
 public import TauCeti.Topology.Algebra.Module.Submodule
 public import TauCeti.Topology.Algebra.Nonarchimedean.Absorption

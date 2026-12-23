@@ -13,7 +13,6 @@ public import TauCeti.Algebra.Field.Fin.Tuple
 public import TauCeti.Algebra.Group.ForwardDiff
 public import TauCeti.Algebra.Group.Hom.Instances
 public import TauCeti.Algebra.Group.Hom.Lift
-public import TauCeti.Algebra.Group.Submonoid.Defs
 public import TauCeti.Algebra.GroupWithZero.Irreducible
 public import TauCeti.Algebra.Module.LinearMap.FiniteRank
 public import TauCeti.Algebra.Module.Torsion.Finite
@@ -81,7 +80,6 @@ public import TauCeti.RingTheory.PowerSeries.Weierstrass.DivMod
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Division
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Preparation
 public import TauCeti.RingTheory.RootsOfUnity.Basic
-public import TauCeti.RingTheory.Subring.Basic
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.QuotientKerEquiv
 public import TauCeti.Topology.Algebra.Group.Units

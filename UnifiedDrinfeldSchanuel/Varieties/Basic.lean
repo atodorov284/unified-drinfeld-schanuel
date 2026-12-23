@@ -9,6 +9,7 @@ public import TauCeti.RingTheory.Catenary
 public import TauCeti.RingTheory.Ideal.Height
 public import TauCeti.RingTheory.IntegralClosure.GoingDown
 public import TauCeti.RingTheory.KrullDimension.Basic
+public import TauCeti.RingTheory.KrullDimension.Fiber
 public import TauCeti.RingTheory.KrullDimension.Integral
 public import TauCeti.RingTheory.KrullDimension.Quotient
 public import TauCeti.Topology.KrullDimension.Basic
