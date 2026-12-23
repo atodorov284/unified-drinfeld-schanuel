@@ -1,6 +1,7 @@
 # A Unified Schanuel Inequality for Drinfeld Modules
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-lightblue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25572795-blue.svg)](https://doi.org/10.5281/zenodo.25572795)
 
 This repository contains a Lean 4 / Mathlib formalization of Denis's analogue of Schanuel's
 conjecture for the Carlitz exponential, together with its strengthening by derivatives of
@@ -195,6 +196,7 @@ Citation metadata are in [`CITATION.cff`](CITATION.cff).
   author = {Todorov, Aleksandar},
   title  = {A Unified Schanuel Inequality for {Drinfeld} Modules},
   year   = {2026},
+  doi    = {10.5281/zenodo.25572795},
   url    = {https://github.com/atodorov284/unified-drinfeld-schanuel}
 }
 ```
