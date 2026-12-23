@@ -1,0 +1,38 @@
+{
+  "title": "A Unified Schanuel Inequality for Drinfeld Modules",
+  "upload_type": "software",
+  "description": "<p>Let $q$ be a prime power, let $\\mathbb{F}_q$ be the finite field with $q$ elements and let $k=\\mathbb{F}_q(\\theta)$. We prove a lower bound for the transcendence degree of the values of exponentials of Drinfeld modules that contains, in a single statement, an analogue of Schanuel's conjecture for numbers and an analogue of Ax's theorem for formal families. The arguments may be arbitrary elements of the completed algebraic closure $\\mathbb{C}_\\infty$ of $\\mathbb{F}_q((1/\\theta))$, formal power series over any algebraically closed field containing $k$, or formal families of elements of $\\mathbb{C}_\\infty$, and a family of dimension $h$ contributes $h$ to the bound. The theorem also takes into account the derivatives of the exponential with respect to $\\theta$ of every order, which may differ from one argument to the next, several Drinfeld modules at once, and the relations forced by endomorphisms, periods and purely inseparable restriction of scalars. As consequences, we prove Denis's analogue of Schanuel's conjecture for the Carlitz exponential together with its strengthening by derivatives of all orders, an Ax-Schanuel theorem for the Carlitz exponentials of several ranks that covers numbers and formal families at once, and Schanuel inequalities with derivatives for Drinfeld modules of every rank. We also show that the iterates of the Carlitz exponential at $1$ are algebraically independent. The proof uses a recently introduced method, which transfers algebraic relations among the values to relations among generating functions along the backward Frobenius orbit of $\\theta$, which we generalize to formal families and derivatives of every order.</p>",
+  "creators": [
+    {
+      "name": "Todorov, Aleksandar",
+      "orcid": "0009-0004-3669-7521"
+    }
+  ],
+  "license": "apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formalization",
+    "Drinfeld modules",
+    "Carlitz exponential",
+    "transcendence",
+    "function fields",
+    "Schanuel's conjecture",
+    "Denis-Schanuel conjecture",
+    "Ax-Schanuel"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/atodorov284/unified-drinfeld-schanuel",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://hexagonmath.org/2612.05993",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-preprint",
+      "scheme": "url"
+    }
+  ]
+}

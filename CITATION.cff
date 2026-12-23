@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: >-
+  If you use this formalization, please cite it as below.
+type: software
+title: "A Unified Schanuel Inequality for Drinfeld Modules"
+abstract: >-
+  Let q be a prime power, let F_q be the finite field with q elements and let k = F_q(θ). We
+  prove a lower bound for the transcendence degree of the values of exponentials of Drinfeld
+  modules that contains, in a single statement, an analogue of Schanuel's conjecture for
+  numbers and an analogue of Ax's theorem for formal families. The arguments may be arbitrary
+  elements of the completed algebraic closure C_∞ of F_q((1/θ)), formal power series over any
+  algebraically closed field containing k, or formal families of elements of C_∞, and a family
+  of dimension h contributes h to the bound. The theorem also takes into account the
+  derivatives of the exponential with respect to θ of every order, which may differ from one
+  argument to the next, several Drinfeld modules at once, and the relations forced by
+  endomorphisms, periods and purely inseparable restriction of scalars. As consequences, we
+  prove Denis's analogue of Schanuel's conjecture for the Carlitz exponential together with
+  its strengthening by derivatives of all orders, an Ax-Schanuel theorem for the Carlitz
+  exponentials of several ranks that covers numbers and formal families at once, and Schanuel
+  inequalities with derivatives for Drinfeld modules of every rank. We also show that the
+  iterates of the Carlitz exponential at 1 are algebraically independent. The proof uses a
+  recently introduced method, which transfers algebraic relations among the values to
+  relations among generating functions along the backward Frobenius orbit of θ, which we
+  generalize to formal families and derivatives of every order.
+authors:
+  - given-names: Aleksandar
+    family-names: Todorov
+    orcid: "https://orcid.org/0009-0004-3669-7521"
+license: Apache-2.0
+repository-code: "https://github.com/atodorov284/unified-drinfeld-schanuel"
+url: "https://github.com/atodorov284/unified-drinfeld-schanuel"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - Drinfeld modules
+  - Carlitz exponential
+  - transcendence
+  - function fields
+  - Schanuel's conjecture
+  - Denis-Schanuel conjecture
+  - Ax-Schanuel

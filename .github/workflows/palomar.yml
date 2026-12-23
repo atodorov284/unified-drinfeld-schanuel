@@ -1,0 +1,52 @@
+name: Palomar checks
+
+# Checks this project the way the Palomar registry does: Lean source rules,
+# metadata, and `lake comparator` (Challenge.lean against Solution.lean) in its
+# bwrap sandbox. Adapted from PalomarRegistry/PalomarTemplate (Apache-2.0).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sources-and-metadata:
+    name: Lean source rules and metadata
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check Lean source requirements
+        run: python3 .github/scripts/check-lean-sources.py
+      - name: Validate formalization.yaml
+        run: ruby .github/scripts/validate-formalization.rb formalization.yaml
+
+  comparator:
+    name: Check statement against solution
+    runs-on: ubuntu-latest
+    # GitHub-hosted jobs may run up to 6 hours; Tau Ceti has no build cache.
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check Lean source requirements before builds
+        run: python3 .github/scripts/check-lean-sources.py
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - name: Install bubblewrap for lake comparator's sandbox
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Run the toolchain's lake comparator
+        run: ./.github/scripts/verify-comparator.sh

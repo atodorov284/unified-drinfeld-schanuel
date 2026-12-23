@@ -1,0 +1,126 @@
+# Metadata for the Palomar registry (formalization.yaml v0.4).
+# Palomar admits only humans in project.authors and project.responsible_maintainers;
+# the AI systems that wrote the Lean code are credited under automation.methods.
+version: "v0.4"
+
+project:
+  name: "A Unified Schanuel Inequality for Drinfeld Modules"
+  description: |-
+    Let q be a prime power, let k = F_q(θ) be the rational function field over the finite field F_q, and let C_∞ be the completion of an algebraic closure of F_q((1/θ)). The Carlitz exponential is e_C(z) = sum_{h>=0} D_h^{-1} z^{q^h}, with Carlitz factorials D_h, and e_C^{[a]} denotes the series obtained by replacing each coefficient D_h^{-1} by its hyperderivative of order a with respect to θ.
+
+    Denis's conjecture with derivatives: if u_1,...,u_n in C_∞ are linearly independent over k and l_1,...,l_n >= 1, then the elements u_i and e_C^{[a]}(u_i) with 0 <= a < l_i contain l_1 + ... + l_n elements that are algebraically independent over k. For l_i = 1 this is Denis's analogue of Schanuel's conjecture in the form of Pellarin (Conjecture 2.1), and for l_i = p it is the strengthening with derivatives (Pellarin, Conjecture 2.2). Both conjectures are also stated separately in Pellarin's form, as lower bounds for the transcendence degree of the generated field.
+
+    The theorem is stated for every complete, algebraically closed, ultrametric field K over k with |θ| = q and |c| = 1 for nonzero constants c, such as C_∞. It is deduced from a transfer theorem for Drinfeld modules (algebraic independence of Anderson generating functions passes to their values along the backward Frobenius orbit of θ), whose case of numbers is formalized here as part of the proof.
+  authors:
+    - "Aleksandar Todorov"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksandar Todorov"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11J93"   # Transcendence theory of Drinfeld and t-modules
+    - "11J85"   # Algebraic independence; Gelfond's method
+    - "11G09"   # Drinfeld modules; higher-dimensional motives, etc.
+    - "03B35"   # Mechanization of proofs and logical operations
+
+sources:
+  - title: "A Unified Schanuel Inequality for Drinfeld Modules"
+    authors:
+      - "Aleksandar Todorov"
+    type: "original-proof"
+    relationship: "other"
+    note: "The accompanying preprint, included in this repository as a PDF."
+  - title: "On a variant of Schanuel conjecture for the Carlitz exponential"
+    authors:
+      - "Federico Pellarin"
+    id: "doi:10.5802/jtnb.1004"
+    type: "paper"
+    relationship: "background"
+  - title: "Indépendance algébrique et exponentielle de Carlitz"
+    authors:
+      - "Laurent Denis"
+    id: "doi:10.4064/aa-69-1-75-89"
+    type: "paper"
+    relationship: "background"
+  - title: "Frobenius genericity and transcendence without heights in positive characteristic"
+    authors:
+      - "Dakota Charles Baker"
+    id: "doi:10.5281/zenodo.25430016"
+    type: "paper"
+    relationship: "background"
+
+status:
+  scope: >-
+    Denis's conjecture with derivatives of every order for the Carlitz exponential, for
+    arguments in any complete algebraically closed ultrametric field over k with |θ| = q,
+    deduced from the transfer theorem from generating functions to values for Drinfeld modules
+    in the case of numbers, which is formalized as part of the proof. The transfer theorem for
+    formal families and the other results of the preprint are not formalized yet.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "UnifiedDrinfeldSchanuel.denis_schanuel"
+      file: "UnifiedDrinfeldSchanuel/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "UnifiedDrinfeldSchanuel.denis_schanuel_conjecture"
+      file: "UnifiedDrinfeldSchanuel/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "UnifiedDrinfeldSchanuel.denis_schanuel_derivatives"
+      file: "UnifiedDrinfeldSchanuel/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5 (Anthropic)"
+        - "Claude Sonnet 5.5 (Anthropic)"
+        - "Claude Haiku 5.5 (Anthropic)"
+        - "OpenAI Codex (Sol and Luna)"
+        - "DeepSeek V4 Flash"
+        - "Gemini Helium (Google)"
+      framework: "Claude Code and other agent frameworks"
+      prompting_notes: >-
+        Proof development, review, integration and assembly of the theorem, under human
+        direction.
+  notes: >-
+    All Lean code was written by AI agents and checked by the Lean kernel. The author
+    reviewed and revised the development and assumes full responsibility for its content.
+
+fidelity:
+  divergences: >-
+    The theorem quantifies over all fields K with the properties of C_∞ listed in the class
+    CinfField (complete, algebraically closed, ultrametric, a k-algebra with |θ| = q and
+    nonzero constants of norm one) instead of a fixed construction of C_∞. The conclusion is
+    stated in the finite-subset form: among the u_i and e_C^{[a]}(u_i) there is a subfamily of
+    l_1 + ... + l_n elements that is algebraically independent over k. The hyperderivatives
+    are the Taylor coefficients of c(θ + Z), and e_C^{[a]}(u) is the sum of the series
+    sum_m expRankCoeff 1 a m · u^m in K. Pellarin's Conjecture 2.2 is stated with the
+    hyperderivatives e_C^{[a]}, a < p, in place of the ordinary derivatives with respect to θ;
+    for a < p they differ by the invertible factor a!, so the generated field is the same.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The theorem statements were frozen before the proofs and reviewed against the manuscript
+    and against Pellarin's Conjectures 2.1 and 2.2 by two independent agent sessions
+    (2026-12-23; no fidelity issue found). The transfer theorem for numbers, Denis's
+    conjecture with derivatives, the two corollaries and the supporting statements were
+    reviewed and merged by the development owner; the library was checked with lake build,
+    an axiom audit printing only propext, Classical.choice and Quot.sound, and the local
+    Challenge/Solution comparison. The manuscript was reviewed by an independent agent
+    session (2026-12-22; no error affecting the main results found). No human review
+    independent of the author has been performed.

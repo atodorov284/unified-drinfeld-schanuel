@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "UnifiedDrinfeldSchanuel.denis_schanuel",
+    "UnifiedDrinfeldSchanuel.denis_schanuel_conjecture",
+    "UnifiedDrinfeldSchanuel.denis_schanuel_derivatives",
+    "UnifiedDrinfeldSchanuel.exists_cinfField",
+    "UnifiedDrinfeldSchanuel.carlitzHyperExp_summable"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,20 @@
+## macOS
+.DS_Store
+
+## Lake build output and caches
+.lake/
+.cache/
+
+## Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+
+# Manuscript drafts, literature notes and reviews (local only)
+paper/
+
+# Manuscript sources (local only); the compiled PDF is the official version
+manuscript/*
+!manuscript/unified-schanuel-inequality-drinfeld-modules.pdf
