@@ -26,23 +26,23 @@ Theorem numbers below refer to it.
 
 ## Background
 
-Schanuel's conjecture (Lang, 1966) predicts that for $\mathbb{Q}$-linearly independent complex
-numbers $z_1, \ldots, z_n$,
+Schanuel's conjecture (Lang, 1966) predicts that for $`\mathbb{Q}`$-linearly independent complex
+numbers $`z_1, \ldots, z_n`$,
 
 $$
 \mathrm{trdeg}_{\mathbb{Q}} \mathbb{Q}\bigl(z_1, \ldots, z_n, e^{z_1}, \ldots, e^{z_n}\bigr) \geq n.
 $$
 
-Ax (1971) proved the analogue for power series. If $f_1, \ldots, f_n \in t\mathbb{C}[[t]]$ are
-$\mathbb{Q}$-linearly independent, then the transcendence degree of
-$\mathbb{C}(f_1, \ldots, f_n, e^{f_1}, \ldots, e^{f_n})$ over $\mathbb{C}$ is at least $n + 1$.
+Ax (1971) proved the analogue for power series. If $`f_1, \ldots, f_n \in t\mathbb{C}[[t]]`$ are
+$`\mathbb{Q}`$-linearly independent, then the transcendence degree of
+$`\mathbb{C}(f_1, \ldots, f_n, e^{f_1}, \ldots, e^{f_n})`$ over $`\mathbb{C}`$ is at least $`n + 1`$.
 The two bounds differ by the dimension of the family of points, which is zero for numbers and
 one for power series in one variable.
 
 In positive characteristic, the exponential function is replaced by the exponentials of
-Drinfeld modules. For a prime power $q$, let $\mathbb{F}_q$ be the field with $q$ elements,
-let $k = \mathbb{F}_q(\theta)$, and let $\mathbb{C}_\infty$ be the completion of an algebraic
-closure of $\mathbb{F}_q((1/\theta))$. The **Carlitz exponential** is
+Drinfeld modules. For a prime power $`q`$, let $`\mathbb{F}_q`$ be the field with $`q`$ elements,
+let $`k = \mathbb{F}_q(\theta)`$, and let $`\mathbb{C}_\infty`$ be the completion of an algebraic
+closure of $`\mathbb{F}_q((1/\theta))`$. The **Carlitz exponential** is
 
 $$
 e_C(z) = \sum_{h \geq 0} \frac{z^{q^h}}{D_h}, \qquad D_0 = 1, \qquad
@@ -51,101 +51,101 @@ $$
 
 Denis (1995) proposed an analogue of Schanuel's conjecture for the Carlitz exponential, the
 **Denis-Schanuel conjecture**. In the form stated by Pellarin (2017, Conjecture 2.1), it
-predicts that if $u_1, \ldots, u_n \in \mathbb{C}_\infty$ are linearly independent over $k$, then
+predicts that if $`u_1, \ldots, u_n \in \mathbb{C}_\infty`$ are linearly independent over $`k`$, then
 
 $$
 \mathrm{trdeg}_k\thinspace k\bigl(u_1, \ldots, u_n, e_C(u_1), \ldots, e_C(u_n)\bigr) \geq n .
 $$
 
-Denis also proposed a strengthening in which the derivatives of $e_C$ with respect to $\theta$
-are adjoined. For an integer $a \geq 0$, let $e_C^{[a]}$ be the series obtained from $e_C$ by
-replacing each coefficient $1/D_h$ by its hyperderivative of order $a$ with respect to
-$\theta$, that is, by the coefficient of $w^a$ in the expansion of $1/D_h(\theta + w)$ in
-powers of $w$. The strengthened conjecture (Pellarin, 2017, Conjecture 2.2) predicts that the
-$u_i$ and the $e_C^{[a]}(u_i)$ with $0 \leq a < p$ generate a field of transcendence degree at
-least $p\thinspace n$ over $k$, where $p$ is the characteristic. For orders below $p$, the
-ordinary derivatives with respect to $\theta$ differ from the hyperderivatives by invertible
+Denis also proposed a strengthening in which the derivatives of $`e_C`$ with respect to $`\theta`$
+are adjoined. For an integer $`a \geq 0`$, let $`e_C^{[a]}`$ be the series obtained from $`e_C`$ by
+replacing each coefficient $`1/D_h`$ by its hyperderivative of order $`a`$ with respect to
+$`\theta`$, that is, by the coefficient of $`w^a`$ in the expansion of $`1/D_h(\theta + w)`$ in
+powers of $`w`$. The strengthened conjecture (Pellarin, 2017, Conjecture 2.2) predicts that the
+$`u_i`$ and the $`e_C^{[a]}(u_i)`$ with $`0 \leq a < p`$ generate a field of transcendence degree at
+least $`p\thinspace n`$ over $`k`$, where $`p`$ is the characteristic. For orders below $`p`$, the
+ordinary derivatives with respect to $`\theta`$ differ from the hyperderivatives by invertible
 factorials.
 
 For algebraic arguments, the strengthened conjecture holds for every number of derivatives,
 even with the Carlitz period adjoined (Todorov, 2026a). For formal families, the analogue of
 Ax's theorem for the Carlitz exponentials of several ranks and their hyperderivatives was
-proved in Todorov (2026b). For the case without derivatives over $\mathbb{C}_\infty$, Baker
+proved in Todorov (2026b). For the case without derivatives over $`\mathbb{C}_\infty`$, Baker
 (2026a, Theorem 1) proposed a proof that transfers relations among special values to relations
-among functions along the backward Frobenius orbit $\theta, \theta^{1/q}, \theta^{1/q^2}, \ldots$,
+among functions along the backward Frobenius orbit $`\theta, \theta^{1/q}, \theta^{1/q^2}, \ldots`$,
 and Baker (2026b) extended this to Drinfeld modules of every rank. The paper formalized here
 adapts this method and extends it to formal families, to derivatives of every order and to
 every field in the class `CinfField` below.
 
 ## Main results
 
-A Drinfeld module $\phi$ of rank $r$ over $\mathbb{F}_{Q_0}[T]$, where $Q_0$ is a power of $q$,
-is given by $\phi_T(Z) = \theta Z + \kappa_1 Z^{Q_0} + \cdots + \kappa_r Z^{Q_0^r}$ with
-coefficients $\kappa_j$ algebraic over $k$ and $\kappa_r \neq 0$. Its exponential $e_\phi$ is the
-power series with linear term $Z$ that satisfies $e_\phi(\theta Z) = \phi_T(e_\phi(Z))$. For
-$l \geq 1$, the **observation of length $l$** at an argument $u$ is the tuple formed by $u$,
-$e_\phi(u)$ and the values at $u$ of the quasi-periodic functions of $\phi$ together with their
-first $l - 1$ coefficient hyperderivatives. The quasi-periodic functions are the entire additive
-series $\sum_n c_n^{Q_0^j} Z^{Q_0^{n+j}} / (\theta^{Q_0^{n+j}} - \theta)$ for $1 \leq j \leq r$, where
-$c_n$ are the coefficients of $e_\phi$, and their coefficient hyperderivatives replace the exponent
-$1$ of the denominator by $a + 1$. For the Carlitz module $C^{(r)}$ of
-$\mathbb{F}_{q^r}$, with $C^{(r)}_T(Z) = \theta Z + Z^{q^r}$ and exponential $e_r$, it generates
-the same field as $u$ and $e_r^{[a]}(u)$ for $0 \leq a < l$.
+A Drinfeld module $`\phi`$ of rank $`r`$ over $`\mathbb{F}_{Q_0}[T]`$, where $`Q_0`$ is a power of $`q`$,
+is given by $`\phi_T(Z) = \theta Z + \kappa_1 Z^{Q_0} + \cdots + \kappa_r Z^{Q_0^r}`$ with
+coefficients $`\kappa_j`$ algebraic over $`k`$ and $`\kappa_r \neq 0`$. Its exponential $`e_\phi`$ is the
+power series with linear term $`Z`$ that satisfies $`e_\phi(\theta Z) = \phi_T(e_\phi(Z))`$. For
+$`l \geq 1`$, the **observation of length $`l`$** at an argument $`u`$ is the tuple formed by $`u`$,
+$`e_\phi(u)`$ and the values at $`u`$ of the quasi-periodic functions of $`\phi`$ together with their
+first $`l - 1`$ coefficient hyperderivatives. The quasi-periodic functions are the entire additive
+series $`\sum_n c_n^{Q_0^j} Z^{Q_0^{n+j}} / (\theta^{Q_0^{n+j}} - \theta)`$ for $`1 \leq j \leq r`$, where
+$`c_n`$ are the coefficients of $`e_\phi`$, and their coefficient hyperderivatives replace the exponent
+$`1`$ of the denominator by $`a + 1`$. For the Carlitz module $`C^{(r)}`$ of
+$`\mathbb{F}_{q^r}`$, with $`C^{(r)}_T(Z) = \theta Z + Z^{q^r}`$ and exponential $`e_r`$, it generates
+the same field as $`u`$ and $`e_r^{[a]}(u)`$ for $`0 \leq a < l`$.
 
-The arguments $\xi_1, \ldots, \xi_n$ vary in a formal family of dimension $h$, in one of two
-settings. In setting (N) they are elements of $\mathbb{C}_\infty$ plus formal variables, and the
-base field is $k$. Taking $h = 0$, they are arbitrary elements of $\mathbb{C}_\infty$. In setting
-(F) they are formal power series over an arbitrary algebraically closed field $C$ containing
-$k$, and the base field is $C$.
+The arguments $`\xi_1, \ldots, \xi_n`$ vary in a formal family of dimension $`h`$, in one of two
+settings. In setting (N) they are elements of $`\mathbb{C}_\infty`$ plus formal variables, and the
+base field is $`k`$. Taking $`h = 0`$, they are arbitrary elements of $`\mathbb{C}_\infty`$. In setting
+(F) they are formal power series over an arbitrary algebraically closed field $`C`$ containing
+$`k`$, and the base field is $`C`$.
 
-**Theorem 1 (Main Theorem).** Let $\phi_1, \ldots, \phi_n$ be Drinfeld modules, let
-$l_1, \ldots, l_n \geq 1$, and let $\xi_1, \ldots, \xi_n$ be arguments in setting (N) or (F),
-varying in a formal family of dimension $h$ with base field $B$. Then the observations of
-length $l_i$ at $\xi_i$ generate a field of transcendence degree at least $h + \Delta$ over $B$
+**Theorem 1 (Main Theorem).** Let $`\phi_1, \ldots, \phi_n`$ be Drinfeld modules, let
+$`l_1, \ldots, l_n \geq 1`$, and let $`\xi_1, \ldots, \xi_n`$ be arguments in setting (N) or (F),
+varying in a formal family of dimension $`h`$ with base field $`B`$. Then the observations of
+length $`l_i`$ at $`\xi_i`$ generate a field of transcendence degree at least $`h + \Delta`$ over $`B`$
 in the following two cases.
 
-- **(a)** If every $\phi_i$ is a Drinfeld module over $\mathbb{F}_q[T]$, then
-  $\Delta = g + \sum_\lambda n_\lambda \sum_{j \geq 1} d_{\lambda j}$. Here $\lambda$ runs over
-  the isogeny classes of the normalized modules, $n_\lambda$ is their rank, $d_{\lambda j}$
-  counts the arguments of order at least $j$ that are independent over the endomorphism field
-  modulo periods, and $g$ is the transcendence degree contributed by the periods that occur.
-- **(b)** If every $\phi_i$ is a Carlitz module $C^{(r_i)}$, then, with
-  $k_r = \mathbb{F}_{q^r}(\theta)$,
+- **(a)** If every $`\phi_i`$ is a Drinfeld module over $`\mathbb{F}_q[T]`$, then
+  $`\Delta = g + \sum_\lambda n_\lambda \sum_{j \geq 1} d_{\lambda j}`$. Here $`\lambda`$ runs over
+  the isogeny classes of the normalized modules, $`n_\lambda`$ is their rank, $`d_{\lambda j}`$
+  counts the arguments of order at least $`j`$ that are independent over the endomorphism field
+  modulo periods, and $`g`$ is the transcendence degree contributed by the periods that occur.
+- **(b)** If every $`\phi_i`$ is a Carlitz module $`C^{(r_i)}`$, then, with
+  $`k_r = \mathbb{F}_{q^r}(\theta)`$,
 
 $$
 \Delta = \sum_{r \geq 1} \sum_{j \geq 1} \dim_{k_r} \mathrm{Span}_{k_r}\{\xi_i : r_i = r,\ l_i \geq j\}.
 $$
 
-**Theorem 8 (from functions to numbers).** The Anderson generating function of $\phi$ at $u$ is
-the power series $f_{\phi,u}(t) = \sum_{b \geq 0} e_\phi(u/\theta^{b+1})\thinspace t^b$ in a new
-variable $t$. Its Frobenius twists $\sigma^j f_{\phi,u}$ for $1 \leq j \leq r$, where $\sigma$
-raises the coefficients to the power $Q_0$, and their hyperderivatives with respect to $t$ form
-the functional columns, whose values at $t = \theta$ are the quasi-periodic values in the
-observations. The transcendence degree of the observations over $B$ is at least $h$ plus the
-transcendence degree of the functional columns over the field of rational functions in $t$.
+**Theorem 8 (from functions to numbers).** The Anderson generating function of $`\phi`$ at $`u`$ is
+the power series $`f_{\phi,u}(t) = \sum_{b \geq 0} e_\phi(u/\theta^{b+1})\thinspace t^b`$ in a new
+variable $`t`$. Its Frobenius twists $`\sigma^j f_{\phi,u}`$ for $`1 \leq j \leq r`$, where $`\sigma`$
+raises the coefficients to the power $`Q_0`$, and their hyperderivatives with respect to $`t`$ form
+the functional columns, whose values at $`t = \theta`$ are the quasi-periodic values in the
+observations. The transcendence degree of the observations over $`B`$ is at least $`h`$ plus the
+transcendence degree of the functional columns over the field of rational functions in $`t`$.
 A second assertion gives the same conclusion from a lower bound
 for the functional columns that holds at all points outside the zero sets of a collection of
 entire functions.
 
 The consequences of Theorem 1 include the following.
 
-- **Corollary 2 (Denis's conjecture with derivatives).** If $u_1, \ldots, u_n \in \mathbb{C}_\infty$
-  are linearly independent over $k$ and $l_1, \ldots, l_n \geq 1$, then
-  $\mathrm{trdeg}_k\thinspace k\bigl(u_i, e_C^{[a]}(u_i) : 1 \leq i \leq n,\ 0 \leq a < l_i\bigr) \geq l_1 + \cdots + l_n$.
-  The cases $l_i = 1$ and $l_i = p$ are Pellarin's Conjectures 2.1 and 2.2.
-- **Corollary 3.** An Ax-Schanuel theorem for the Carlitz exponentials $e_{r_i}^{[a]}$ of several
+- **Corollary 2 (Denis's conjecture with derivatives).** If $`u_1, \ldots, u_n \in \mathbb{C}_\infty`$
+  are linearly independent over $`k`$ and $`l_1, \ldots, l_n \geq 1`$, then
+  $`\mathrm{trdeg}_k\thinspace k\bigl(u_i, e_C^{[a]}(u_i) : 1 \leq i \leq n,\ 0 \leq a < l_i\bigr) \geq l_1 + \cdots + l_n`$.
+  The cases $`l_i = 1`$ and $`l_i = p`$ are Pellarin's Conjectures 2.1 and 2.2.
+- **Corollary 3.** An Ax-Schanuel theorem for the Carlitz exponentials $`e_{r_i}^{[a]}`$ of several
   ranks, for numbers and formal families at once.
 - **Corollary 4.** Schanuel inequalities for a single Drinfeld module of any rank over
-  $\mathbb{F}_q[T]$, for its observations, its exponential, and its hyperderivatives when the
+  $`\mathbb{F}_q[T]`$, for its observations, its exponential, and its hyperderivatives when the
   coefficients are separable.
-- **Corollary 5.** If $\alpha_1, \ldots, \alpha_n \in \bar k$ are linearly independent over $k$,
-  then the hyperderivatives of the Carlitz period $\widetilde\pi$ and the values
-  $e_C^{[a]}(\alpha_i)$ are algebraically independent over $k$. In particular, $e_C(1)$ and
-  $\widetilde\pi$ are algebraically independent for every $q$.
-- **Corollary 6.** If $z_0 = 1$ and $z_{i+1} = e_C(z_i)$, then $z_1, \ldots, z_n$ are
-  algebraically independent over $k$ for every $n$.
+- **Corollary 5.** If $`\alpha_1, \ldots, \alpha_n \in \bar k`$ are linearly independent over $`k`$,
+  then the hyperderivatives of the Carlitz period $`\widetilde\pi`$ and the values
+  $`e_C^{[a]}(\alpha_i)`$ are algebraically independent over $`k`$. In particular, $`e_C(1)`$ and
+  $`\widetilde\pi`$ are algebraically independent for every $`q`$.
+- **Corollary 6.** If $`z_0 = 1`$ and $`z_{i+1} = e_C(z_i)`$, then $`z_1, \ldots, z_n`$ are
+  algebraically independent over $`k`$ for every $`n`$.
 - **Corollary 7.** A dimension bound for analytic subvarieties of graphs of the functions
-  $e_{r_i}^{[a]}$.
+  $`e_{r_i}^{[a]}`$.
 - **Corollary 9.** A Schanuel inequality for trees of values of the exponential and the
   quasi-periodic functions of a Drinfeld module, with derivatives whose order may change from
   vertex to vertex.
@@ -154,9 +154,9 @@ The consequences of Theorem 1 include the following.
 
 ## Lean statements
 
-All statements quantify over arbitrary finite fields $\mathbb{F}_q$. In setting (N) they hold
-for every complete, algebraically closed, ultrametric field $K$ over $k$ with $|\theta| = q$
-and $|c| = 1$ for nonzero constants $c$ (the class `CinfField`), such as $\mathbb{C}_\infty$.
+All statements quantify over arbitrary finite fields $`\mathbb{F}_q`$. In setting (N) they hold
+for every complete, algebraically closed, ultrametric field $`K`$ over $`k`$ with $`|\theta| = q`$
+and $`|c| = 1`$ for nonzero constants $`c`$ (the class `CinfField`), such as $`\mathbb{C}_\infty`$.
 Each statement asserts that a certain number of the generators are algebraically independent,
 which is equivalent to the bound on the transcendence degree. Corollary 2 and Pellarin's
 conjectures are also stated with transcendence degrees.
@@ -182,7 +182,7 @@ settings (N) and (F).
 
 Supporting statements show that the theorems are not vacuous and that the values in them are
 genuine sums. Fields satisfying `CinfField` exist, Drinfeld modules of every rank exist,
-normalizations and isogeny class data exist for every family, the period contribution $g$ is
+normalizations and isogeny class data exist for every family, the period contribution $`g`$ is
 finite, every power series that defines an observation converges, and the hypotheses of both
 assertions of Theorem 8 can all be satisfied at once. They are in
 [`Main.lean`](UnifiedDrinfeldSchanuel/Main.lean),
@@ -201,23 +201,23 @@ propositions as hypotheses, `H_Pink` and `H_Tate`, defined in
 [`Defs.lean`](UnifiedDrinfeldSchanuel/Defs.lean).
 
 - `H_Pink` is Pink's open image theorem (Pink, 1997, Theorem 0.2) for Drinfeld modules over
-  $\mathbb{F}_q[T]$ defined over finitely generated extensions of $k$.
+  $`\mathbb{F}_q[T]`$ defined over finitely generated extensions of $`k`$.
 - `H_Tate` is the Tate conjecture for Drinfeld modules, proved by Taguchi and by Tamagawa, in
   the form of Pink and Rütsche (2009, Theorem 1.1).
 
 The paper uses both as published theorems in Section 10. Their proofs are not formalized. The
-Kummer theory at the prime $T$ that the paper also uses is proved in the development. Nothing
+Kummer theory at the prime $`T`$ that the paper also uses is proved in the development. Nothing
 else is assumed: the results on the Carlitz exponentials (Theorem 1(b), Corollaries 2, 3, 5, 6
 and 7) and Theorem 8 are unconditional.
 
-The modules in Theorem 1(a) and Corollaries 4 and 9 are Drinfeld modules over $\mathbb{F}_q[T]$,
-as in the paper. Modules over $\mathbb{F}_{q^r}[T]$ appear in Theorem 1(b).
+The modules in Theorem 1(a) and Corollaries 4 and 9 are Drinfeld modules over $`\mathbb{F}_q[T]`$,
+as in the paper. Modules over $`\mathbb{F}_{q^r}[T]`$ appear in Theorem 1(b).
 
 ## Outline of the proof
 
 1. **From functions to numbers** (Theorem 8). The Anderson generating functions satisfy a
-   Frobenius difference equation, so their values at $\theta$ determine their values at the
-   points $\theta^{1/q^N}$ of the backward Frobenius orbit. Over a discretely valued field, a
+   Frobenius difference equation, so their values at $`\theta`$ determine their values at the
+   points $`\theta^{1/q^N}`$ of the backward Frobenius orbit. Over a discretely valued field, a
    polynomial of small degree cannot vanish at these points without vanishing identically.
    Approximate algebraic relations, organized by an ultrafilter on the degrees, lift relations
    among values to relations among functions. A specialization argument reduces an arbitrary
@@ -225,7 +225,7 @@ as in the paper. Modules over $\mathbb{F}_{q^r}[T]$ appear in Theorem 1(b).
    dimension.
 2. **Functional independence for Drinfeld modules** (Theorem 1(a)). The transcendence degree
    of the generating functions is computed from the Galois action on division towers, using
-   Pink's open image theorem, the Tate conjecture and a Kummer argument at the prime $T$, after
+   Pink's open image theorem, the Tate conjecture and a Kummer argument at the prime $`T`$, after
    normalizing modules with inseparable endomorphism fields.
 3. **Functional independence for Carlitz modules** (Theorem 1(b)). For the Carlitz exponentials
    of several ranks, a difference equation argument separates the ranks and handles Taylor
@@ -239,7 +239,7 @@ as in the paper. Modules over $\mathbb{F}_{q^r}[T]$ appear in Theorem 1(b).
 | [`UnifiedDrinfeldSchanuel/Defs.lean`](UnifiedDrinfeldSchanuel/Defs.lean) | All definitions used in the statements |
 | [`UnifiedDrinfeldSchanuel/Main.lean`](UnifiedDrinfeldSchanuel/Main.lean), [`Results/`](UnifiedDrinfeldSchanuel/Results) | The statements of all results, derived from the development |
 | [`Bridge/`](UnifiedDrinfeldSchanuel/Bridge) | Identification of the definitions in `Defs.lean` with those of the development |
-| [`Foundations/`](UnifiedDrinfeldSchanuel/Foundations), [`Exponential/`](UnifiedDrinfeldSchanuel/Exponential) | Valued fields, Gauss norms, the construction of $\mathbb{C}_\infty$, Drinfeld modules and their exponentials |
+| [`Foundations/`](UnifiedDrinfeldSchanuel/Foundations), [`Exponential/`](UnifiedDrinfeldSchanuel/Exponential) | Valued fields, Gauss norms, the construction of $`\mathbb{C}_\infty`$, Drinfeld modules and their exponentials |
 | [`Varieties/`](UnifiedDrinfeldSchanuel/Varieties), [`Approx/`](UnifiedDrinfeldSchanuel/Approx), [`Tate/`](UnifiedDrinfeldSchanuel/Tate) | Degrees of algebraic sets, approximate algebraic relations, Tate algebras |
 | [`Lifting/`](UnifiedDrinfeldSchanuel/Lifting), [`Specialization/`](UnifiedDrinfeldSchanuel/Specialization), [`Transfer/`](UnifiedDrinfeldSchanuel/Transfer) | Frobenius lifting, specialization and Theorem 8 |
 | [`Drinfeld/`](UnifiedDrinfeldSchanuel/Drinfeld) | Morphisms, normalization, Galois action on division towers, Kummer theory and Theorem 1(a) |
