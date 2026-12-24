@@ -66,7 +66,7 @@ conjecture holds for every $N$, even with the Carlitz period adjoined (Todorov, 
 formal families, the analogue of Ax's theorem for the Carlitz exponentials of several ranks and
 their hyperderivatives was proved in Todorov (2026b). The proof transfers relations among
 special values to relations among functions along the backward Frobenius orbit
-$\theta, \theta^{1/q}, \theta^{1/q^2}, \ldots$, following the method proposed by Baker (2026)
+$\theta, \theta^{1/q}, \theta^{1/q^2}, \ldots$, following the method proposed by Baker (2026, Theorem 1)
 for the case without derivatives, which we extend to derivatives of every order.
 
 ## Main results
