@@ -64,10 +64,11 @@ for $N = p - 1$. For orders below $p$, the ordinary derivatives with respect to 
 from the hyperderivatives by invertible factorials. For algebraic arguments, the strengthened
 conjecture holds for every $N$, even with the Carlitz period adjoined (Todorov, 2026a). For
 formal families, the analogue of Ax's theorem for the Carlitz exponentials of several ranks and
-their hyperderivatives was proved in Todorov (2026b). The proof transfers relations among
+their hyperderivatives was proved in Todorov (2026b). For the case without derivatives over
+$\mathbb{C}_\infty$, Baker (2026, Theorem 1) proposed a proof that transfers relations among
 special values to relations among functions along the backward Frobenius orbit
-$\theta, \theta^{1/q}, \theta^{1/q^2}, \ldots$, following the method proposed by Baker (2026, Theorem 1)
-for the case without derivatives, which we extend to derivatives of every order.
+$\theta, \theta^{1/q}, \theta^{1/q^2}, \ldots$. The proof formalized here adapts this method and
+extends it to derivatives of every order and to every field in the class `CinfField`.
 
 ## Main results
 
