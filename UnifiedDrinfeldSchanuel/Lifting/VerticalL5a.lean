@@ -6545,8 +6545,8 @@ end l5a3gExt
 
 section l5a3Section
 
-/-- Ring structure on the base coordinate ring, registered locally: the nested polynomial
-ring `B[Y]` needs it for instance search (local helper for `l5b1a_generic_prime`). -/
+/-- Ring structure on the base coordinate ring (a global instance, `VerticalL6` uses it): the
+nested polynomial ring `B[Y]` needs it for instance search (`l5b1a_generic_prime`). -/
 noncomputable instance l5a3RingB (S : FrobSystem 𝔽) (V : Set (Fin S.m → M)) :
     Ring (l5bBaseCoord S V) := inferInstance
 

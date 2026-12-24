@@ -88,7 +88,7 @@ noncomputable def transl {E : Type*} [CommRing E] (x : Pt n N E) :
   aeval (mulPoly x)
 
 /-- DT0 helper: `tmul` is commutative. -/
-private lemma tmul_comm {R : Type*} [CommRing R] (α β : Fin (N + 1) → R) :
+lemma tmul_comm {R : Type*} [CommRing R] (α β : Fin (N + 1) → R) :
     tmul α β = tmul β α := by
   funext a
   unfold tmul
@@ -116,7 +116,7 @@ private lemma tmul_comm {R : Type*} [CommRing R] (α β : Fin (N + 1) → R) :
     congr 2; apply Fin.ext; dsimp; omega
 
 /-- DT0 helper: `tmul` is associative. -/
-private lemma tmul_assoc {R : Type*} [CommRing R] (α β γ : Fin (N + 1) → R) :
+lemma tmul_assoc {R : Type*} [CommRing R] (α β γ : Fin (N + 1) → R) :
     tmul (tmul α β) γ = tmul α (tmul β γ) := by
   funext a
   unfold tmul
@@ -182,7 +182,7 @@ private lemma tmul_assoc {R : Type*} [CommRing R] (α β γ : Fin (N + 1) → R)
     · rfl
 
 /-- DT0 helper: left identity for `tmul`. -/
-private lemma one_tmul {R : Type*} [CommRing R] (α : Fin (N + 1) → R) :
+lemma one_tmul {R : Type*} [CommRing R] (α : Fin (N + 1) → R) :
     tmul (fun a => if a.1 = 0 then (1 : R) else 0) α = α := by
   funext a
   unfold tmul
@@ -194,7 +194,7 @@ private lemma one_tmul {R : Type*} [CommRing R] (α : Fin (N + 1) → R) :
   · intro hm; exact absurd (Finset.mem_univ 0) hm
 
 /-- DT0 helper: right identity for `tmul`. -/
-private lemma tmul_one {R : Type*} [CommRing R] (α : Fin (N + 1) → R) :
+lemma tmul_one {R : Type*} [CommRing R] (α : Fin (N + 1) → R) :
     tmul α (fun a => if a.1 = 0 then (1 : R) else 0) = α := by
   rw [tmul_comm, one_tmul]
 
@@ -354,7 +354,7 @@ private lemma map_tmul {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
   split_ifs <;> simp
 
 /-- Helper: ring homomorphisms commute with `Pt.mul`. -/
-private lemma Pt.map_mul {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (x y : Pt n N R) :
+lemma Pt.map_mul {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (x y : Pt n N R) :
     (x.mul y).map f = (x.map f).mul (y.map f) := by
   ext i a
   · exact map_tmul f x.α y.α i
@@ -1000,7 +1000,7 @@ private lemma MPtRF_alpha0_ne (u : Fin n → K) : (MPtRF (Fq := Fq) (N := N) u).
     (IsFractionRing.injective (Polynomial K) (RatFunc K) (by rw [map_zero]; exact h0))
 
 /-- DT3a helper: `Pt.map f` commutes with `transl`. -/
-private lemma map_transl {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
+lemma map_transl {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     (x : Pt n N R) (P : MvPolynomial (Idx n N) R) :
     MvPolynomial.map f (transl x P) = transl (x.map f) (MvPolynomial.map f P) := by
   let lhs : MvPolynomial (Idx n N) R →+* MvPolynomial (Idx n N) S :=
@@ -1620,7 +1620,7 @@ theorem JIdeal_eq_map_GIdeal {π : K} {u : Fin n → K} (h : Case1 (Fq := Fq) π
   · exact Ideal.map_le_iff_le_comap.mpr le_rfl
 
 /-- Helper: `tmul` at index `0` is pointwise multiplication. -/
-private lemma tmul_zero_idx {R : Type*} [CommRing R] (α β : Fin (N + 1) → R) :
+lemma tmul_zero_idx {R : Type*} [CommRing R] (α β : Fin (N + 1) → R) :
     tmul α β 0 = α 0 * β 0 := by
   unfold tmul
   rw [Finset.sum_eq_single 0]
@@ -1686,7 +1686,7 @@ lemma eval_map_transl {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
   exact DFunLike.congr_fun hhom P
 
 /-- Variant of `eval_map_transl` when `y` lives in an extension `S` of `R`. -/
-private lemma eval_transl_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
+lemma eval_transl_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     (x : Pt n N R) (y : Pt n N S) (P : MvPolynomial (Idx n N) R) :
     eval y.coords (MvPolynomial.map f (transl x P)) =
       eval ((x.map f).mul y).coords (MvPolynomial.map f P) := by
@@ -1860,7 +1860,7 @@ private lemma map_truncPow {R S : Type*} [CommRing R] [CommRing S] (f : R →+* 
     rw [map_tmul f]
     congr 1; funext c; exact ih c
 
-private lemma map_invNum {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (y : Pt n N R) :
+lemma map_invNum {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (y : Pt n N R) :
     (invNum y).map f = invNum (y.map f) := by
   have hα : ∀ a, f (invNumα y.α a) = invNumα (y.map f).α a := by
     intro a
@@ -1876,7 +1876,7 @@ private lemma map_invNum {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     rw [map_neg, map_tmul f]
     congr 1; congr 1; funext c; exact hα c
 
-private lemma invNum_eq_smul_inv {R : Type*} [Field R] (y yi : Pt n N R)
+lemma invNum_eq_smul_inv {R : Type*} [Field R] (y yi : Pt n N R)
     (hyi : y.mul yi = Pt.one) :
     invNum y = ⟨fun a => (y.α 0) ^ (N + 1) * yi.α a, fun i a => (y.α 0) ^ (N + 1) * yi.β i a⟩ := by
   have hα_mul : tmul (invNumα y.α) y.α = fun a => if a.1 = 0 then (y.α 0) ^ (N + 1) else 0 := by
@@ -2962,7 +2962,7 @@ private lemma logVec_rec_mul {Λ : Type*} [Field Λ] (α : Fin (N + 1) → Λ) (
 
 /-- Polynomial numerator of the logarithmic coordinate `W_m`: on `α_0 ≠ 0`, its evaluation at
 `α` is `α_0^m W_m(α)`. -/
-private noncomputable def logNumPoly {R : Type*} [Field R] (n N : ℕ) (m : ℕ) :
+noncomputable def logNumPoly {R : Type*} [Field R] (n N : ℕ) (m : ℕ) :
     MvPolynomial (Idx n N) R :=
   Nat.strongRecOn m fun m IH =>
     if h : m = 0 ∨ N < m then 0 else
@@ -2997,7 +2997,7 @@ private lemma logNumPoly_eq_rec {R : Type*} [Field R] {n N m : ℕ}
   have hnot : ¬(m = 0 ∨ N < m) := by omega
   rw [dif_neg hnot]
 
-private lemma map_logNumPoly {R S : Type*} [Field R] [Field S]
+lemma map_logNumPoly {R S : Type*} [Field R] [Field S]
     (f : R →+* S) {n N m : ℕ} (hm1 : 1 ≤ m) (hmN : m ≤ N) :
     MvPolynomial.map f (logNumPoly (R := R) (n := n) (N := N) m) =
       logNumPoly (R := S) (n := n) (N := N) m := by
@@ -3018,7 +3018,7 @@ private lemma map_logNumPoly {R S : Type*} [Field R] [Field S]
         ih (m - i.1) (by omega) (by omega) (by omega)]
     · simp [hpos]
 
-private lemma eval_logNumPoly {R : Type*} [Field R] {n N : ℕ} (x : Pt n N R)
+lemma eval_logNumPoly {R : Type*} [Field R] {n N : ℕ} (x : Pt n N R)
     (hx0 : x.α 0 ≠ 0) {m : ℕ} (hm1 : 1 ≤ m) (hmN : m ≤ N) :
     MvPolynomial.eval x.coords (logNumPoly (R := R) (n := n) (N := N) m) =
       logVec x.α m * (x.α 0) ^ m := by
@@ -3091,7 +3091,7 @@ private lemma eval_logNumPoly {R : Type*} [Field R] {n N : ℕ} (x : Pt n N R)
             ring
 
 
-private lemma quotient_fraction_algebraicIndependent_div
+lemma quotient_fraction_algebraicIndependent_div
     {B L : Type*} [Field B] [Field L] [Algebra B L]
     {ι κ : Type*} (P : Ideal (MvPolynomial ι B)) [P.IsPrime]
     (ev : MvPolynomial ι B →ₐ[B] L)
@@ -3155,7 +3155,7 @@ private lemma quotient_fraction_algebraicIndependent_div
 
 /-- The logarithmic coordinates `W_m` of a power series `ω` agree with the truncated vector
 `logVec` of its Hasse derivative vector. -/
-private lemma logCoord_eq_logVec (ω : PowerSeries K)
+lemma logCoord_eq_logVec (ω : PowerSeries K)
     (hω : HahnSeries.ofPowerSeries ℤ K ω ≠ 0) :
     ∀ m : ℕ, m ≤ N →
       logCoord ω m = logVec (fun a : Fin (N + 1) =>
@@ -3595,7 +3595,7 @@ theorem image_contains_basicOpen {Λ : Type*} [Field Λ] [IsAlgClosed Λ] {ι κ
     linear_combination h2
 
 /-- Helper: a nonzero multivariate polynomial over an infinite field has a nonzero value. -/
-private lemma exists_eval_ne_zero_of_ne_zero {Λ σ : Type*} [Field Λ] [Infinite Λ]
+lemma exists_eval_ne_zero_of_ne_zero {Λ σ : Type*} [Field Λ] [Infinite Λ]
     {P : MvPolynomial σ Λ} (hP : P ≠ 0) : ∃ y : σ → Λ, eval y P ≠ 0 := by
   by_contra h
   push_neg at h
@@ -4051,7 +4051,7 @@ private lemma coeff_polyTrunc {R : Type*} [CommRing R] (α : Fin (N + 1) → R)
   · intro hnot
     exact absurd (Finset.mem_univ _) hnot
 
-private lemma tmul_eq_sum_range {R : Type*} [CommRing R] (α β : Fin (N + 1) → R)
+lemma tmul_eq_sum_range {R : Type*} [CommRing R] (α β : Fin (N + 1) → R)
     {m : ℕ} (hm : m ≤ N) :
     tmul α β ⟨m, by omega⟩ =
       ∑ i : Fin (m + 1),
@@ -4194,7 +4194,7 @@ private lemma truncPow_add {R : Type*} [CommRing R] (α : Fin (N + 1) → R) (m 
         _ = tmul (truncPow α m) (tmul α (truncPow α k)) := tmul_assoc _ _ _
         _ = tmul (truncPow α m) (truncPow α (k + 1)) := rfl
 
-private lemma truncPow_tmul {R : Type*} [CommRing R] (α β : Fin (N + 1) → R) (k : ℕ) :
+lemma truncPow_tmul {R : Type*} [CommRing R] (α β : Fin (N + 1) → R) (k : ℕ) :
     truncPow (tmul α β) k = tmul (truncPow α k) (truncPow β k) := by
   induction k with
   | zero =>
@@ -4211,7 +4211,7 @@ private lemma truncPow_tmul {R : Type*} [CommRing R] (α β : Fin (N + 1) → R)
         _ = tmul (tmul α (truncPow α k)) (tmul β (truncPow β k)) := by
             rw [tmul_assoc]
 
-private lemma truncPow_truncPow {R : Type*} [CommRing R] (α : Fin (N + 1) → R) (m k : ℕ) :
+lemma truncPow_truncPow {R : Type*} [CommRing R] (α : Fin (N + 1) → R) (m k : ℕ) :
     truncPow (truncPow α m) k = truncPow α (m * k) := by
   induction k with
   | zero =>
@@ -4221,7 +4221,7 @@ private lemma truncPow_truncPow {R : Type*} [CommRing R] (α : Fin (N + 1) → R
       have hmul : m * (k + 1) = m + m * k := by ring
       rw [hmul, truncPow_add]
 
-private lemma truncPow_pow_char_apply {R : Type*} [CommRing R] (p : ℕ) [Fact p.Prime]
+lemma truncPow_pow_char_apply {R : Type*} [CommRing R] (p : ℕ) [Fact p.Prime]
     [CharP R p] (α : Fin (N + 1) → R) :
     ∀ a : ℕ,
       truncPow α (p ^ a) ⟨0, Nat.succ_pos N⟩ = (α ⟨0, Nat.succ_pos N⟩) ^ (p ^ a) ∧
@@ -4488,7 +4488,7 @@ private lemma coeff_logSeries_eq_logVec {Λ : Type*} [Field Λ] (α : Fin (N + 1
         rw [hAL, hrec]
       exact mul_left_cancel₀ hα0 hcancel
 
-private lemma logVec_one {Λ : Type*} [Field Λ] :
+lemma logVec_one {Λ : Type*} [Field Λ] :
     ∀ m : ℕ, 1 ≤ m → m ≤ N →
       logVec (fun a : Fin (N + 1) => if a.1 = 0 then (1 : Λ) else 0) m = 0 := by
   intro m
@@ -4514,7 +4514,7 @@ private lemma logVec_one {Λ : Type*} [Field Λ] :
       rw [hsum0]
       simp [hmne]
 
-private lemma logVec_kernel_coeff_zero {Λ : Type*} [Field Λ] (p : ℕ) [Fact p.Prime]
+lemma logVec_kernel_coeff_zero {Λ : Type*} [Field Λ] (p : ℕ) [Fact p.Prime]
     [CharP Λ p] (γ : Fin (N + 1) → Λ) (hγ0 : γ 0 ≠ 0)
     (hlog : ∀ m : ℕ, 1 ≤ m → m ≤ N → ¬ p ∣ m → logVec γ m = 0) :
     ∀ m : ℕ, 0 < m → (hmN : m ≤ N) → ¬ p ∣ m → γ ⟨m, Nat.lt_succ_of_le hmN⟩ = 0 := by
@@ -4608,7 +4608,7 @@ private lemma logOf_mul {Λ : Type*} [Field Λ] (A B : PowerSeries Λ)
     _ = PowerSeries.X * PowerSeries.derivative A * A⁻¹ +
           PowerSeries.X * PowerSeries.derivative B * B⁻¹ := by ring
 
-private lemma logVec_tmul {Λ : Type*} [Field Λ] (α β : Fin (N + 1) → Λ)
+lemma logVec_tmul {Λ : Type*} [Field Λ] (α β : Fin (N + 1) → Λ)
     (hα0 : α 0 ≠ 0) (hβ0 : β 0 ≠ 0) :
     ∀ m : ℕ, 1 ≤ m → m ≤ N →
       logVec (tmul α β) m = logVec α m + logVec β m := by
@@ -4656,7 +4656,7 @@ private lemma logVec_tmul {Λ : Type*} [Field Λ] (α β : Fin (N + 1) → Λ)
         rw [coeff_logSeries_eq_logVec α hα0 m hm1 hmN,
           coeff_logSeries_eq_logVec β hβ0 m hm1 hmN]
 
-private lemma lamCoords_tmul_eq {R : Type*} [Field R] {N : ℕ} (p : ℕ)
+lemma lamCoords_tmul_eq {R : Type*} [Field R] {N : ℕ} (p : ℕ)
     (α β : Fin (N + 1) → R) (hα0 : α 0 ≠ 0) (hβ0 : β 0 ≠ 0) :
     lamCoords (N := N) p (tmul α β) =
       Option.elim' (α 0 * β 0)
@@ -4679,7 +4679,7 @@ private lemma lamCoords_one {R : Type*} [Field R] (N p : ℕ) :
       simp only [lamCoords, Option.elim']
       exact logVec_one j.1.1 j.2.1 (by have := j.1.2; omega)
 
-private lemma lamCoords_inv_eq {R : Type*} [Field R] {N : ℕ} (p : ℕ)
+lemma lamCoords_inv_eq {R : Type*} [Field R] {N : ℕ} (p : ℕ)
     (α β : Fin (N + 1) → R) (hα0 : α 0 ≠ 0) (hβ0 : β 0 ≠ 0)
     (hid : tmul α β = fun a : Fin (N + 1) => if a.1 = 0 then 1 else 0) :
     lamCoords (N := N) p β =
@@ -4959,7 +4959,7 @@ theorem lam_GSet_surj {π : K} {u : Fin n → K} (h : Case1 (Fq := Fq) π u)
   | none => rfl
   | some j => simp [xpair, lamCoords]
 
-private lemma exists_pth_root_of_kernel {Λ : Type*} [Field Λ] [IsAlgClosed Λ] (p : ℕ)
+lemma exists_pth_root_of_kernel {Λ : Type*} [Field Λ] [IsAlgClosed Λ] (p : ℕ)
     [Fact p.Prime] [CharP Λ p] (γ : Fin (N + 1) → Λ) (hγ0 : γ ⟨0, Nat.succ_pos N⟩ = 1)
     (hzero : ∀ m : ℕ, 0 < m → (hm : m ≤ N) → ¬ p ∣ m →
       γ ⟨m, Nat.lt_succ_of_le hm⟩ = 0) :

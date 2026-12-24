@@ -2289,7 +2289,7 @@ input observation `<i, inl ()>` (i.e. `c_i + x_i`), the lifts `φ_k` to the obse
 Proof route: expansion `f ↦ (ι_K f)(c + X)` on the closed polydisc, coefficient rearrangement
 using `‖c_i‖ ≤ q^{-a}` and completeness of `K`, then reduction modulo `𝔭`; matching additive
 series via `Frobenius additivity`. -/
-private theorem x2aExpansionHom_spec {K : Type u} [NormedField K] [Algebra (RatFunc Fq) K]
+theorem x2aExpansionHom_spec {K : Type u} [NormedField K] [Algebra (RatFunc Fq) K]
     [CinfField Fq K]
     (F : Family Fq K) (c : Fin F.n → K) (𝔭 : Ideal (MvPowerSeries (Fin F.n) K)) [𝔭.IsPrime]
     (D₀ : ℕ) (sel : Fin D₀ → F.FunIdx)

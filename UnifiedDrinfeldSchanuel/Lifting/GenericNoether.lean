@@ -44,6 +44,9 @@ public import TauCeti.Topology.PureDimension
 set_option autoImplicit true
 set_option relaxedAutoImplicit true
 
+set_option autoImplicit false
+
+universe u
 set_option warningAsError false
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 1000000
@@ -61,8 +64,6 @@ namespace DenisAxSchanuel
 
 open MvPolynomial
 open scoped TensorProduct
-
-universe u
 
 /-- Evaluate a polynomial in formal `λ`-variables with coefficients in `K[Λ]` at
 `λ_k = Σ_m Λ_{k,m} x_m`, in `B[Λ]`. -/

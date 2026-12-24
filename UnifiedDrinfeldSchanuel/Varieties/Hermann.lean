@@ -8,6 +8,7 @@ public import Mathlib
 set_option autoImplicit true
 set_option relaxedAutoImplicit true
 
+set_option autoImplicit false
 set_option warningAsError false
 
 /-!
@@ -1682,7 +1683,7 @@ private lemma totalDegree_fin_zero {F : Type*} [CommSemiring F]
   simp
 
 /-- Applying a coefficient homomorphism cannot increase total degree. -/
-private lemma totalDegree_map_le {R S : Type*} [CommSemiring R] [CommSemiring S]
+private lemma totalDegree_map_le {σ R S : Type*} [CommSemiring R] [CommSemiring S]
     (f : R →+* S) (p : MvPolynomial σ R) : (MvPolynomial.map f p).totalDegree ≤ p.totalDegree := by
   classical
   rw [MvPolynomial.totalDegree, MvPolynomial.totalDegree]

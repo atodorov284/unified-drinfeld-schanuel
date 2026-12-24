@@ -313,6 +313,9 @@ import all TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Eval
 set_option autoImplicit true
 set_option relaxedAutoImplicit true
 
+set_option autoImplicit false
+
+universe u
 set_option warningAsError false
 
 /-!
@@ -899,7 +902,7 @@ lemma l9a_coord_nonmark_sub (S : FrobSystem 𝔽) (amb : AmbientData 𝔽 L M)
     l9aCoord S amb η ϖ s' (S.nonMarkIdx k) - amb.ι (η (S.nonMarkIdx k)) = ϖ * s' k := by
   rw [l9a_coord_nonmark, add_sub_cancel_left]
 
-lemma l9a_coord_dist_le (S : FrobSystem 𝔽) (amb : AmbientData 𝔽 L M)
+lemma l9a_coord_dist_le {γ : ℝ} (S : FrobSystem 𝔽) (amb : AmbientData 𝔽 L M)
     (η : Fin S.m → L) (ϖ : M) (s' : Fin (S.m - (S.h + 1)) → M)
     (hs : ∀ k, ‖s' k‖ ≤ 1) (hϖnorm : ‖ϖ‖ = γ) :
     ∀ j, ‖l9aCoord S amb η ϖ s' j - amb.ι (η j)‖ ≤ γ := by
@@ -988,7 +991,7 @@ lemma l9a_chart_norm_le (S : FrobSystem 𝔽) (amb : AmbientData 𝔽 L M)
   rw [l9aChart, norm_div, hϖnorm, div_le_one hγpos]
   exact hdist (S.nonMarkIdx k)
 
-lemma l9a_chart_eval_gres (S : FrobSystem 𝔽) (Gf : GaussField 𝔽 L S.h)
+lemma l9a_chart_eval_gres {γ : ℝ} (S : FrobSystem 𝔽) (Gf : GaussField 𝔽 L S.h)
     (amb : AmbientData 𝔽 L M) (η : Fin S.m → L)
     (Gx : (Fin S.m → M) → Fin S.D → PowerSeries M)
     {ρ₀ : ℝ} (hρ₀ : 0 < ρ₀)

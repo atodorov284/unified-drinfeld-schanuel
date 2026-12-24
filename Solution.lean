@@ -7,8 +7,8 @@ public import UnifiedDrinfeldSchanuel
 /-!
 # Solution
 
-Imports the full development, which proves the theorems listed in `comparator.json`: Denis's
-conjecture with derivatives, Pellarin's Conjectures 2.1 and 2.2, and the two supporting
-statements. Comparator checks that these are exactly the statements in `Challenge.lean` and that
-they use only the permitted axioms.
+Imports the full development, which proves the theorems listed in `comparator.json`: Theorem 1(a)
+and (b), both assertions of Theorem 8, Corollary 2 with Pellarin's Conjectures 2.1 and 2.2,
+Corollary 6 and the supporting statements. Comparator checks that these are exactly the
+statements in `Challenge.lean` and that they use only the permitted axioms.
 -/

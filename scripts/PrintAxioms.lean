@@ -2,7 +2,7 @@ module
 
 import UnifiedDrinfeldSchanuel
 
-/-! Prints the axioms used by the main theorems. Run with
+/-! Prints the axioms used by every theorem of `Main.lean` and `Results/`. Run with
 `lake env lean scripts/PrintAxioms.lean`. -/
 
 #print axioms UnifiedDrinfeldSchanuel.denis_schanuel
@@ -10,3 +10,53 @@ import UnifiedDrinfeldSchanuel
 #print axioms UnifiedDrinfeldSchanuel.denis_schanuel_derivatives
 #print axioms UnifiedDrinfeldSchanuel.exists_cinfField
 #print axioms UnifiedDrinfeldSchanuel.carlitzHyperExp_summable
+#print axioms UnifiedDrinfeldSchanuel.mainA_drinfeld_arith
+#print axioms UnifiedDrinfeldSchanuel.mainA_drinfeld_rel
+#print axioms UnifiedDrinfeldSchanuel.exists_normData
+#print axioms UnifiedDrinfeldSchanuel.exists_classData
+#print axioms UnifiedDrinfeldSchanuel.gPeriod_finite
+#print axioms UnifiedDrinfeldSchanuel.endField_period_dim
+#print axioms UnifiedDrinfeldSchanuel.periodField_obs_arith
+#print axioms UnifiedDrinfeldSchanuel.periodField_exp_arith
+#print axioms UnifiedDrinfeldSchanuel.carlitz_period_transcendental
+#print axioms UnifiedDrinfeldSchanuel.carlitz_period_ec_one
+#print axioms UnifiedDrinfeldSchanuel.carlitz_periods
+#print axioms UnifiedDrinfeldSchanuel.carlitz_period_hyperderivs
+#print axioms UnifiedDrinfeldSchanuel.exists_hyperDeriv_kinfLambda
+#print axioms UnifiedDrinfeldSchanuel.analytic_graph_dim
+#print axioms UnifiedDrinfeldSchanuel.transfer_relative
+#print axioms UnifiedDrinfeldSchanuel.transfer_arithmetic
+#print axioms UnifiedDrinfeldSchanuel.transfer2_arithmetic
+#print axioms UnifiedDrinfeldSchanuel.transfer2_relative
+#print axioms UnifiedDrinfeldSchanuel.mainB_carlitz_arith
+#print axioms UnifiedDrinfeldSchanuel.mainB_carlitz_rel
+#print axioms UnifiedDrinfeldSchanuel.carlitz_schanuel_arith
+#print axioms UnifiedDrinfeldSchanuel.carlitz_schanuel_rel
+#print axioms UnifiedDrinfeldSchanuel.iterated_exponentials
+#print axioms UnifiedDrinfeldSchanuel.exists_drinfeldData
+#print axioms UnifiedDrinfeldSchanuel.two_le_Q0
+#print axioms UnifiedDrinfeldSchanuel.exists_cinfField_univ
+#print axioms UnifiedDrinfeldSchanuel.summable_inputCoeff
+#print axioms UnifiedDrinfeldSchanuel.summable_expCoeff
+#print axioms UnifiedDrinfeldSchanuel.summable_colCoeff
+#print axioms UnifiedDrinfeldSchanuel.summable_funCoeff
+#print axioms UnifiedDrinfeldSchanuel.summable_obs_coeff
+#print axioms UnifiedDrinfeldSchanuel.summable_funCol_coeff
+#print axioms UnifiedDrinfeldSchanuel.summable_hyperObs_coeff
+#print axioms UnifiedDrinfeldSchanuel.summable_carlitzHyperExp
+#print axioms UnifiedDrinfeldSchanuel.summable_numCol_coeff
+#print axioms UnifiedDrinfeldSchanuel.summable_evalEntire
+#print axioms UnifiedDrinfeldSchanuel.summable_shiftSeries_coeff
+#print axioms UnifiedDrinfeldSchanuel.funCol_carlitz_indep_arith
+#print axioms UnifiedDrinfeldSchanuel.transfer_hyps_nonvacuous_arith
+#print axioms UnifiedDrinfeldSchanuel.transfer_hyps_nonvacuous_rel
+#print axioms UnifiedDrinfeldSchanuel.transfer2_hyps_nonvacuous_rel
+#print axioms UnifiedDrinfeldSchanuel.transfer2_hyps_nonvacuous_arith
+#print axioms UnifiedDrinfeldSchanuel.single_rank_arith
+#print axioms UnifiedDrinfeldSchanuel.single_rank_rel
+#print axioms UnifiedDrinfeldSchanuel.single_exp_arith
+#print axioms UnifiedDrinfeldSchanuel.single_exp_rel
+#print axioms UnifiedDrinfeldSchanuel.single_sep_arith
+#print axioms UnifiedDrinfeldSchanuel.single_sep_rel
+#print axioms UnifiedDrinfeldSchanuel.exists_hyperDeriv_sep
+#print axioms UnifiedDrinfeldSchanuel.tree_values
