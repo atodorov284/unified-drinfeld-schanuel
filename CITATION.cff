@@ -21,7 +21,8 @@ abstract: >-
   iterates of the Carlitz exponential at 1 are algebraically independent. The proof uses a
   recently introduced method, which transfers algebraic relations among the values to
   relations among generating functions along the backward Frobenius orbit of θ, which we
-  generalize to formal families and derivatives of every order.
+  generalize to formal families and derivatives of every order. All theorems and corollaries of
+  this paper are formally verified in the Lean 4 proof assistant.
 authors:
   - given-names: Aleksandar
     family-names: Todorov
