@@ -33,8 +33,9 @@ Structure:
    eq. `sep`, existence of normalization and classes, eq. `midentity`, Lemma `reshape`,
    finiteness of `g`.
 
-Only the lower bound `≥ Δ` of the functional transcendence degree is stated (it is all that
-`thm:main` uses); the upper bound of eq. `exactfunc` is not needed.
+This part proves the lower bound `≥ Δ` of the functional transcendence degree, which is all
+that `thm:main` uses. The upper bound of eq. `exactfunc`, and with it the equality and the
+independence of `Δ` from the choices, is proved in `Drinfeld/PhaseCUpper.lean`.
 -/
 
 universe w

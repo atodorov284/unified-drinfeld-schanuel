@@ -5,6 +5,13 @@ import UnifiedDrinfeldSchanuel
 /-! Prints the axioms used by every theorem of `Main.lean` and `Results/`. Run with
 `lake env lean scripts/PrintAxioms.lean`. -/
 
+#print axioms UnifiedDrinfeldSchanuel.carlitzHyperExp_eq_dev
+#print axioms UnifiedDrinfeldSchanuel.cinfField_of_dev
+#print axioms UnifiedDrinfeldSchanuel.drank_eq_dev
+#print axioms UnifiedDrinfeldSchanuel.drankRat_eq_dev
+#print axioms UnifiedDrinfeldSchanuel.expRankCoeff_eq_dev
+#print axioms UnifiedDrinfeldSchanuel.hasseDerivRat_eq_dev
+#print axioms DenisAxSchanuel.carlitzFamily_funCol_indep_arith
 #print axioms UnifiedDrinfeldSchanuel.denis_schanuel
 #print axioms UnifiedDrinfeldSchanuel.denis_schanuel_conjecture
 #print axioms UnifiedDrinfeldSchanuel.denis_schanuel_derivatives
@@ -12,6 +19,14 @@ import UnifiedDrinfeldSchanuel
 #print axioms UnifiedDrinfeldSchanuel.carlitzHyperExp_summable
 #print axioms UnifiedDrinfeldSchanuel.mainA_drinfeld_arith
 #print axioms UnifiedDrinfeldSchanuel.mainA_drinfeld_rel
+#print axioms UnifiedDrinfeldSchanuel.joint_upper_arith
+#print axioms UnifiedDrinfeldSchanuel.joint_upper_rel
+#print axioms UnifiedDrinfeldSchanuel.joint_bounds_arith
+#print axioms UnifiedDrinfeldSchanuel.joint_bounds_rel
+#print axioms UnifiedDrinfeldSchanuel.delta_indep_arith
+#print axioms UnifiedDrinfeldSchanuel.delta_indep_rel
+#print axioms UnifiedDrinfeldSchanuel.joint_exact_arith
+#print axioms UnifiedDrinfeldSchanuel.joint_exact_rel
 #print axioms UnifiedDrinfeldSchanuel.exists_normData
 #print axioms UnifiedDrinfeldSchanuel.exists_classData
 #print axioms UnifiedDrinfeldSchanuel.gPeriod_finite

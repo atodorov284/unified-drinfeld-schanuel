@@ -16,6 +16,8 @@
     "UnifiedDrinfeldSchanuel.iterated_exponentials",
     "UnifiedDrinfeldSchanuel.mainA_drinfeld_arith",
     "UnifiedDrinfeldSchanuel.mainA_drinfeld_rel",
+    "UnifiedDrinfeldSchanuel.joint_exact_arith",
+    "UnifiedDrinfeldSchanuel.joint_exact_rel",
     "UnifiedDrinfeldSchanuel.exists_normData",
     "UnifiedDrinfeldSchanuel.exists_classData",
     "UnifiedDrinfeldSchanuel.gPeriod_finite",

@@ -8,9 +8,9 @@ project:
   description: |-
     Let q be a prime power, let k = F_q(θ), and let C_∞ be the completion of an algebraic closure of F_q((1/θ)). The formalization covers the paper "A Unified Schanuel Inequality for Drinfeld Modules": a lower bound for the transcendence degree of the observations of Drinfeld modules, which holds for numbers over k (setting (N)) and for formal families over any algebraically closed field (setting (F)), where a family of dimension h contributes h to the bound. The observation of length l at an argument u consists of u, the exponential value e_φ(u) and the values at t = θ of the t-hyperderivatives of order less than l of the Frobenius twists of the Anderson generating function of φ at u, which for order zero are the quasi-periodic values. When the coefficients of φ are separable over k, the observation generates over the algebraic closure of k the same field as u together with the hyperderivatives with respect to θ, of order less than l, of the coefficients of the exponential and of the quasi-periodic functions at u. For the Carlitz modules these are the derivatives in Denis's conjecture.
 
-    The principal results are Theorem 1(a), for Drinfeld modules over F_q[T] of any rank, whose bound counts the arguments that are independent over the endomorphism fields modulo periods, Theorem 1(b), for the Carlitz modules of F_{q^r} for several r, with an explicit count, and Theorem 8, which bounds the transcendence degree of the observations from below by h plus the transcendence degree over the rational functions in t of the Anderson generating functions and their t-hyperderivatives, where h is the dimension of the family. Its second assertion gives the bound h + d when the functional bound d holds outside the zero sets of a collection of entire series. The proof evaluates along the backward Frobenius orbit of θ. Consequences include Denis's conjecture with derivatives of every order for the Carlitz exponential e_C (Pellarin, Conjectures 2.1 and 2.2), and the algebraic independence of the iterates e_C(1), e_C(e_C(1)), ... over k.
+    The principal results are Theorem 1(a), for Drinfeld modules over F_q[T] of any rank, whose bound counts the arguments that are independent over the endomorphism fields modulo periods, Theorem 1(b), for the Carlitz modules of F_{q^r} for several r, with an explicit count, and Theorem 8, which bounds the transcendence degree of the observations from below by h plus the transcendence degree over the rational functions in t of the Anderson generating functions and their t-hyperderivatives, where h is the dimension of the family. Its second assertion gives the bound h + d when the functional bound d holds outside the zero sets of a collection of entire series. The proof evaluates along the backward Frobenius orbit of θ. Theorem 11.1 shows that in Theorem 1(a) the number Δ equals the transcendence degree over the rational functions in t of the Anderson generating functions and their t-hyperderivatives, so that Δ does not depend on the choices of normalizations and isogeny classes. Consequences include Denis's conjecture with derivatives of every order for the Carlitz exponential e_C (Pellarin, Conjectures 2.1 and 2.2), and the algebraic independence of the iterates e_C(1), e_C(e_C(1)), ... over k.
 
-    Theorem 1(a), Corollaries 4 and 9 and the bounds with several period fields assume Pink's open image theorem and the Tate conjecture for Drinfeld modules, which the paper uses as published theorems. They enter the Lean statements as the hypotheses H_Pink and H_Tate. All other results, including Theorem 1(b), Theorem 8 and Denis's conjecture with derivatives, are unconditional. In setting (N) the statements hold for every complete, algebraically closed, ultrametric field over k with |θ| = q and nonzero constants of norm one, such as C_∞.
+    Theorem 1(a), the equality in Theorem 11.1, Corollaries 4 and 9 and the bounds with several period fields assume Pink's open image theorem and the Tate conjecture for Drinfeld modules, which the paper uses as published theorems. They enter the Lean statements as the hypotheses H_Pink and H_Tate. All other results, including Theorem 1(b), Theorem 8 and Denis's conjecture with derivatives, are unconditional. In setting (N) the statements hold for every complete, algebraically closed, ultrametric field over k with |θ| = q and nonzero constants of norm one, such as C_∞.
   authors:
     - "Aleksandar Todorov"
   license: "Apache-2.0"
@@ -36,7 +36,7 @@ sources:
     note: >-
       The accompanying preprint, included in this repository as a PDF. Every theorem and
       corollary of the paper is formalized. The selected Comparator statements are Theorem 1(a)
-      and (b), both assertions of Theorem 8, Corollary 2 with Pellarin's Conjectures 2.1 and 2.2,
+      and (b), both assertions of Theorem 8, Theorem 11.1, Corollary 2 with Pellarin's Conjectures 2.1 and 2.2,
       Corollary 6 and supporting statements. The README maps the remaining corollaries to their
       Lean declarations.
   - title: "Frobenius genericity and transcendence without heights in positive characteristic"
@@ -90,7 +90,7 @@ sources:
       - "Aleksandar Todorov"
     type: "preprint"
     location: "Hexagon preprint hexagon:2612.05930 (2026), https://hexagonmath.org/2612.05930v1"
-    relationship: "background"
+    relationship: "adapts"
     note: >-
       Earlier work of the author. Its main theorem, an Ax-Schanuel theorem for the Carlitz
       exponentials of several ranks in formal families, is the case of setting (F) with lengths
@@ -139,13 +139,15 @@ related_formalizations:
 status:
   scope: >-
     Every theorem and corollary of the preprint is formalized: Theorem 1(a) and (b), Theorem 8
-    (both assertions), Corollaries 2 to 7 and 9, Pellarin's Conjectures 2.1 and 2.2, and the
+    (both assertions), Theorem 11.1 (the transcendence degree of the generating functions and its
+    independence from the normalization), Corollaries 2 to 7 and 9, Pellarin's Conjectures 2.1 and 2.2, and the
     bounds with several period fields, each in settings (N) and (F) where the paper states both.
     The Comparator configuration selects Theorem 1(a) and (b), both assertions of Theorem 8,
-    Corollary 2 with Pellarin's conjectures, Corollary 6 and supporting statements that show the
-    hypotheses can be met and the defining series converge. Theorem 1(a) assumes Pink's open
-    image theorem and the Tate conjecture for Drinfeld modules as the hypotheses H_Pink and
-    H_Tate. All other selected results are unconditional.
+    Theorem 11.1, Corollary 2 with Pellarin's conjectures, Corollary 6 and supporting statements that show the
+    hypotheses can be met and the defining series converge. Theorem 1(a) and Theorem 11.1 assume
+    Pink's open image theorem and the Tate conjecture for Drinfeld modules as the hypotheses
+    H_Pink and H_Tate. The upper bound in Theorem 11.1 is also stated without them. All other
+    selected results are unconditional.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -160,6 +162,16 @@ status:
       comparator_config: "comparator.json"
     - declaration: "UnifiedDrinfeldSchanuel.mainA_drinfeld_rel"
       file: "UnifiedDrinfeldSchanuel/Results/DrinfeldModules.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "UnifiedDrinfeldSchanuel.joint_exact_arith"
+      file: "UnifiedDrinfeldSchanuel/Results/Joint.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "UnifiedDrinfeldSchanuel.joint_exact_rel"
+      file: "UnifiedDrinfeldSchanuel/Results/Joint.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
@@ -229,7 +241,7 @@ automation:
         Proof development, review, integration and assembly of the theorem, under human
         direction.
   notes: >-
-    All Lean code was written by AI agents and checked by the Lean kernel. As stated in the
+    The Lean code was written predominantly by AI agents and checked by the Lean kernel. As stated in the
     manuscript's declarations, the initial proof idea was obtained together with ChatGPT
     (Astra 6.3), and the mathematical arguments were developed by the author with its assistance. The author
     reviewed and revised the development and assumes full responsibility for its content.
@@ -249,7 +261,8 @@ fidelity:
     s = 1 of DrinfeldData), as in the paper, and for every choice of the normalization data and
     isogeny class data that define Δ; supporting statements show that such data exist. Pink's
     open image theorem and the Tate conjecture for Drinfeld modules, which the paper cites as
-    published theorems, are hypotheses H_Pink and H_Tate of Theorem 1(a), quantified over
+    published theorems, are hypotheses H_Pink and H_Tate of Theorem 1(a) and of the equality in
+    Theorem 11.1, quantified over
     finitely generated extensions of k in the universe of K. In the second assertion of Theorem 8
     the auxiliary fields M range over the universe of K, which only weakens the hypothesis, and
     the functional hypothesis is required for every k-embedding into M of the algebraic closure
@@ -258,13 +271,19 @@ fidelity:
     Pellarin's Conjecture 2.2 is stated with the hyperderivatives e_C^{[a]}, a < p, in place of
     the ordinary derivatives with respect to θ. For a < p they differ by the invertible factor
     a!, so the generated field is the same.
+    Theorem 11.1 is stated in the same finite-subset form: some Δ functional columns are
+    algebraically independent over L(t), every algebraically independent set of columns has at
+    most Δ elements, and every other choice of normalizations and class data gives the same Δ.
+    Its upper bound is also stated separately, without H_Pink and H_Tate (joint_upper_arith,
+    joint_upper_rel).
 
 review:
   status: "agent-reviewed"
   notes: >-
     The theorem statements were frozen before their proofs and reviewed against the manuscript
     by independent agent sessions (Corollary 2 and Pellarin's conjectures on 2026-12-23,
-    Theorem 8, Theorem 1 and the corollaries on 2026-12-24), including a check that each release
+    Theorem 8, Theorem 1 and the corollaries on 2026-12-24, and Theorem 11.1, whose statements
+    were added on 2026-12-25, on the same day), including a check that each release
     statement uses only the definitions of Defs.lean. The library was checked with lake build in
     the Lean module system, an axiom audit printing only propext, Classical.choice and
     Quot.sound for every theorem of Main.lean and Results/, and the local Challenge/Solution

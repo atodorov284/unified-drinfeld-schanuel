@@ -13,8 +13,8 @@ including Denis's analogue of Schanuel's conjecture for the Carlitz exponential 
 derivatives of every order.
 
 The proofs contain no `sorry`, and each theorem depends only on the axioms `propext`,
-`Classical.choice` and `Quot.sound`. Theorem 1(a), Corollaries 4 and 9 and the bounds with several
-period fields use two published theorems on Galois representations, Pink's open image theorem
+`Classical.choice` and `Quot.sound`. Theorem 1(a), the equality in Theorem 11.1, Corollaries 4 and 9
+and the bounds with several period fields use two published theorems on Galois representations, Pink's open image theorem
 and the Tate conjecture for Drinfeld modules. As in the paper, they are not proved here. They
 enter the Lean statements as explicit hypotheses (see [Hypotheses](#hypotheses)). All other
 results, including Theorem 1(b), Theorem 8 and Denis's conjecture with derivatives, are
@@ -130,12 +130,17 @@ $$
 the power series $`f_{\phi,u}(t) = \sum_{b \geq 0} e_\phi(u/\theta^{b+1})\thinspace t^b`$ in a new
 variable $`t`$. Its Frobenius twists $`\sigma^j f_{\phi,u}`$ for $`1 \leq j \leq r`$, where $`\sigma`$
 raises the coefficients to the power $`Q_0`$, and their hyperderivatives with respect to $`t`$ form
-the functional columns, whose values at $`t = \theta`$ are the quasi-periodic values in the
-observations. The transcendence degree of the observations over $`B`$ is at least $`h`$ plus the
+the functional columns, whose values at $`t = \theta`$ are the entries of the observations other
+than $`u`$ and $`e_\phi(u)`$, the quasi-periodic values for order zero. The transcendence degree of the observations over $`B`$ is at least $`h`$ plus the
 transcendence degree of the functional columns over the field of rational functions in $`t`$.
 A second assertion gives the same conclusion from a lower bound
 for the functional columns that holds at all points outside the zero sets of a collection of
 entire functions.
+
+**Theorem 11.1 (the transcendence degree of the generating functions).** In case (a) of
+Theorem 1, the functional columns have transcendence degree exactly $`\Delta`$ over the field of
+rational functions in $`t`$. In particular $`\Delta`$ does not depend on the choices of
+normalizations and isogeny classes.
 
 The consequences of Theorem 1 include the following.
 
@@ -184,6 +189,7 @@ conjectures are also stated with transcendence degrees.
 | Corollary 7 | `analytic_graph_dim` | [`Results/DrinfeldModules.lean`](UnifiedDrinfeldSchanuel/Results/DrinfeldModules.lean) |
 | Theorem 8, first assertion | `transfer_arithmetic`, `transfer_relative` | [`Results/Families.lean`](UnifiedDrinfeldSchanuel/Results/Families.lean) |
 | Theorem 8, second assertion | `transfer2_arithmetic`, `transfer2_relative` | [`Results/Families.lean`](UnifiedDrinfeldSchanuel/Results/Families.lean) |
+| Theorem 11.1 | `joint_exact_arith`, `joint_exact_rel`, `joint_upper_arith`, `joint_upper_rel`, `delta_indep_arith`, `delta_indep_rel` | [`Results/Joint.lean`](UnifiedDrinfeldSchanuel/Results/Joint.lean) |
 | Corollary 9 | `tree_values` | [`Results/SingleAndTrees.lean`](UnifiedDrinfeldSchanuel/Results/SingleAndTrees.lean) |
 | Several period fields | `periodField_obs_arith`, `periodField_exp_arith` | [`Results/DrinfeldModules.lean`](UnifiedDrinfeldSchanuel/Results/DrinfeldModules.lean) |
 
@@ -200,14 +206,14 @@ assertions of Theorem 8 can all be satisfied at once. They are in
 [`Results/DrinfeldModules.lean`](UnifiedDrinfeldSchanuel/Results/DrinfeldModules.lean).
 
 [`Challenge.lean`](Challenge.lean) restates, importing only Mathlib, the principal results and
-every definition they use: Theorem 1(a) and (b), both assertions of Theorem 8, Corollary 2 with
-Pellarin's conjectures, Corollary 6 and the supporting statements. The remaining corollaries are
+every definition they use: Theorem 1(a) and (b), both assertions of Theorem 8, Theorem 11.1,
+Corollary 2 with Pellarin's conjectures, Corollary 6 and the supporting statements. The remaining corollaries are
 formalized in the same development and checked by the same axiom audit.
 
 ### Hypotheses
 
-Theorem 1(a), the results on several period fields, Corollary 4 and Corollary 9 take two
-propositions as hypotheses, `H_Pink` and `H_Tate`, defined in
+Theorem 1(a), the equality in Theorem 11.1, the results on several period fields, Corollary 4 and
+Corollary 9 take two propositions as hypotheses, `H_Pink` and `H_Tate`, defined in
 [`Defs.lean`](UnifiedDrinfeldSchanuel/Defs.lean).
 
 - `H_Pink` is Pink's open image theorem (Pink, 1997, Theorem 0.2) for Drinfeld modules over

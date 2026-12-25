@@ -11,7 +11,7 @@ The statements a reader should audit. This file imports only Mathlib, restates e
 definition the theorems mention, and states the theorems with `sorry`. `Solution.lean` imports
 the development, and Comparator checks that it defines these objects identically and proves
 exactly these statements with the standard axioms. Theorem numbers refer to the preprint.
-Theorem 1(a) assumes `H_Pink` (Pink's open image theorem) and `H_Tate` (the Tate conjecture for
+Theorem 1(a) and Theorem 11.1 assume `H_Pink` (Pink's open image theorem) and `H_Tate` (the Tate conjecture for
 Drinfeld modules), which enter as hypotheses of the statements.
 -/
 
@@ -697,12 +697,11 @@ theorem carlitzHyperExp_summable {K : Type*} [NormedField K] [Algebra (RatFunc F
     Summable (fun m => algebraMap (RatFunc Fq) K (expRankCoeff (Fq := Fq) 1 a m) * u ^ m) := by
   sorry
 
-/-- **Theorem 8 (`thm:transfer`), first assertion, setting (F).** Let `C` be an algebraically closed
-field containing `k`, `S = C⟦X_1,…,X_n⟧/𝔭` with `𝔭` prime, `L = Frac(S)` and `ξ_i = x_i = X_i mod
-𝔭`. If `D₀` entries of the functional columns `𝒢_{φ_i,l_i}(ξ_i)` are algebraically independent over
-`L(t)` inside `L((t))`, then for every `h ≤ dim S` some `h + D₀` of the observations
-`𝒴_{φ_i,l_i}(ξ_i)` are algebraically independent over `C`. Equivalently, `trdeg_C C(𝒴) ≥ dim S +
-trdeg_{L(t)} L(t)(𝒢)`. -/
+/-- **Theorem 8 (`thm:transfer`), first assertion, setting (F).** Let `C` be algebraically closed
+containing `k`, `S = C⟦X_1,…,X_n⟧/𝔭` with `𝔭` prime, `L = Frac(S)` and `ξ_i = X_i mod 𝔭`. If `D₀`
+entries of the functional columns `𝒢_{φ_i,l_i}(ξ_i)` are algebraically independent over `L(t)`
+inside `L((t))`, then for every `h ≤ dim S` some `h + D₀` of the observations `𝒴_{φ_i,l_i}(ξ_i)` are
+algebraically independent over `C`. -/
 theorem transfer_relative {C : Type*} [Field C] [IsAlgClosed C] [Algebra (RatFunc Fq) C]
     (F : Family Fq C) (𝔭 : Ideal (MvPowerSeries (Fin F.n) C)) [𝔭.IsPrime]
     (h : ℕ) (hh : (h : WithBot ℕ∞) ≤ ringKrullDim (F.S 𝔭))
@@ -714,12 +713,8 @@ theorem transfer_relative {C : Type*} [Field C] [IsAlgClosed C] [Algebra (RatFun
       AlgebraicIndependent C (fun j : s => F.obs relEv 𝔭 j.1) := by
   sorry
 
-/-- **Theorem 8 (`thm:transfer`), first assertion, setting (N).** Let `K` be a `C_∞`-like field
-(`CinfField`, for instance `C_∞`), `S = K⟦X_1,…,X_n⟧/𝔭` with `𝔭` prime, `L = Frac(S)` and `ξ_i = c_i
-+ x_i` with centres `c_i ∈ K`. If `D₀` entries of the functional columns `𝒢_{φ_i,l_i}(ξ_i)` are
-algebraically independent over `L(t)` inside `L((t))`, then for every `h ≤ dim S` some `h + D₀` of
-the observations `𝒴_{φ_i,l_i}(ξ_i)` are algebraically independent over `k`. Equivalently, `trdeg_k
-k(𝒴) ≥ dim S + trdeg_{L(t)} L(t)(𝒢)`. -/
+/-- **Theorem 8 (`thm:transfer`), first assertion, setting (N).** The same for a `C_∞`-like field
+`K` (`CinfField`), arguments `ξ_i = c_i + x_i` with centres `c_i ∈ K` and base field `k`. -/
 theorem transfer_arithmetic {K : Type*} [NormedField K] [Algebra (RatFunc Fq) K]
     [CinfField Fq K]
     (F : Family Fq K) (c : Fin F.n → K) (𝔭 : Ideal (MvPowerSeries (Fin F.n) K)) [𝔭.IsPrime]
@@ -733,13 +728,12 @@ theorem transfer_arithmetic {K : Type*} [NormedField K] [Algebra (RatFunc Fq) K]
   sorry
 
 /-- **Theorem 8 (`thm:transfer`), second assertion, setting (N).** Let `K`, `S`, `ξ` be as in
-`transfer_arithmetic`. Let `D_j` (`j ∈ J`) be entire power series in the input variables whose
-coefficients lie in one finite extension of `k` (`FiniteCoeffs`, `AlgEntire`), with `D_j(ξ) ≠ 0`,
-that is, `D_j(c + X) ∉ 𝔭`. Suppose that for every `C_∞`-like field `M`, every `k`-embedding `ι` of
-the algebraic closure of `k` in `K` into `M` and every `u ∈ M^n` with `D_j(u) ≠ 0` for all `j`, some
-`d` entries of `𝒢_{φ_i,l_i}(u_i)` are algebraically independent over `M(t)` (`NumColHyp`). Then for
-every `h ≤ dim S` some `h + d` of the observations `𝒴_{φ_i,l_i}(ξ_i)` are algebraically independent
-over `k`. The fields `M` range over the universe of `K`, which only weakens the hypothesis. -/
+`transfer_arithmetic` and let `D_j` (`j ∈ J`) be entire power series with coefficients in one finite
+extension of `k` (`FiniteCoeffs`, `AlgEntire`) and `D_j(ξ) ≠ 0`. Suppose that for every `C_∞`-like
+`M` in the universe of `K`, every `k`-embedding of the algebraic closure of `k` in `K` into `M` and
+every `u ∈ M^n` with all `D_j(u) ≠ 0`, some `d` entries of `𝒢_{φ_i,l_i}(u_i)` are algebraically
+independent over `M(t)` (`NumColHyp`). Then for every `h ≤ dim S` some `h + d` observations are
+algebraically independent over `k`. -/
 theorem transfer2_arithmetic {K : Type u} [NormedField K] [Algebra (RatFunc Fq) K]
     [CinfField Fq K]
     (F : Family Fq K) (c : Fin F.n → K) (𝔭 : Ideal (MvPowerSeries (Fin F.n) K)) [𝔭.IsPrime]
@@ -769,9 +763,8 @@ theorem transfer2_relative {C : Type u} [Field C] [IsAlgClosed C] [Algebra (RatF
 
 /-- **Theorem 1(b) (`thm:main`), setting (N).** Every `φ_i` is the Carlitz module `C^{(r_i)}`
 (`carlitzRankData`). With `K`, `S`, `ξ` as in `transfer_arithmetic`, for every `h ≤ dim S` some `h +
-Δ` of the observations `𝒴_{C^{(r_i)},l_i}(ξ_i)` are algebraically independent over `k`, where `Δ =
-∑_r ∑_{j≥1} dim_{k_r} Span_{k_r}{ξ_i : r_i = r, l_i ≥ j}` and `k_r = 𝔽_{q^r}(θ)` (`carlitzDelta`).
--/
+Δ` observations are algebraically independent over `k`, where `Δ = ∑_r ∑_{j≥1} dim_{k_r}
+Span_{k_r}{ξ_i : r_i = r, l_i ≥ j}`, `k_r = 𝔽_{q^r}(θ)` (`carlitzDelta`). -/
 theorem mainB_carlitz_arith {K : Type*} [NormedField K] [Algebra (RatFunc Fq) K] [CinfField Fq K]
     (F : Family Fq K) (r : Fin F.n → ℕ) (hr : ∀ i, 0 < r i)
     (hφ : ∀ i, F.φ i = carlitzRankData (Fq := Fq) (C := K) (r i) (hr i))
@@ -803,13 +796,11 @@ theorem iterated_exponentials {K : Type*} [NormedField K] [Algebra (RatFunc Fq) 
     AlgebraicIndependent (RatFunc Fq) (fun i : Fin n => z (i + 1)) := by
   sorry
 
-/-- **Theorem 1(a) (`thm:main`), setting (N).** Let `K` be a `C_∞`-like field, `φ_1, …, φ_n`
-Drinfeld modules over `𝔽_q[T]` with coefficients algebraic over `k`, lengths `l_i ≥ 1` and arguments
-`ξ_i = c_i + x_i` in the formal family `S = K⟦X⟧/𝔭`. For every choice of normalizations `N` and
-isogeny classes `cd`, and every `h ≤ dim S`, some `h + Δ` of the observations `𝒴_{φ_i,l_i}(ξ_i)` are
-algebraically independent over `k`, where `Δ = g + ∑_λ n_λ ∑_{j ≥ 1} d_{λj}` (`DeltaN`). Assumes
-Pink's open image theorem and the Tate conjecture for Drinfeld modules over finitely generated
-fields in the universe of `K`. -/
+/-- **Theorem 1(a) (`thm:main`), setting (N).** Let `K` be a `C_∞`-like field and `φ_1, …, φ_n`
+Drinfeld modules over `𝔽_q[T]` with coefficients algebraic over `k`. For every choice of
+normalizations `N` and isogeny classes `cd`, and every `h ≤ dim S`, some `h + Δ` of the observations
+`𝒴_{φ_i,l_i}(ξ_i)` are algebraically independent over `k`, where `Δ = g + ∑_λ n_λ ∑_{j ≥ 1} d_{λj}`
+(`DeltaN`). Assumes `H_Pink` and `H_Tate` in the universe of `K`. -/
 theorem mainA_drinfeld_arith {K : Type w} [NormedField K] [Algebra (RatFunc Fq) K]
     [CinfField Fq K] (hP : H_Pink.{w} Fq) (hT : H_Tate.{w} Fq)
     (F : Family Fq K) (hs : ∀ i, (F.φ i).s = 1) (N : ∀ i, NormData (F.φ i))
@@ -831,6 +822,40 @@ theorem mainA_drinfeld_rel {C : Type w} [Field C] [IsAlgClosed C] [Algebra (RatF
     (h : ℕ) (hh : (h : WithBot ℕ∞) ≤ ringKrullDim (F.S 𝔭)) :
     ∃ s : Finset F.ObsIdx, s.card = h + cd.DeltaF (fun _ => (0 : C)) 𝔭 ∧
       AlgebraicIndependent C (fun j : s => F.obs relEv 𝔭 j.1) := by
+  sorry
+
+/-- **Theorem 11.1 (`joint`), setting (N).** With the data of `mainA_drinfeld_arith`, the
+transcendence degree over `L(t)` of the functional columns `𝒢_{φ_i,l_i}(ξ_i)` equals `Δ` (`DeltaN`):
+some `Δ` columns are algebraically independent and every independent set has at most `Δ` elements.
+Every other choice `(N', cd')` gives the same `Δ`. -/
+theorem joint_exact_arith {K : Type w} [NormedField K] [Algebra (RatFunc Fq) K] [CinfField Fq K]
+    (hP : H_Pink.{w} Fq) (hT : H_Tate.{w} Fq)
+    (F : Family Fq K) (hs : ∀ i, (F.φ i).s = 1) (N : ∀ i, NormData (F.φ i))
+    (cd : ClassData F N) (c : Fin F.n → K) (𝔭 : Ideal (MvPowerSeries (Fin F.n) K)) [𝔭.IsPrime] :
+    (∃ s : Finset F.FunIdx, s.card = cd.DeltaN c 𝔭 ∧ AlgebraicIndependent (RatFunc (F.L 𝔭))
+      (fun j : s => (HahnSeries.ofPowerSeries ℤ (F.L 𝔭) (F.funCol (arithEv c) 𝔭 j.1) :
+        LaurentSeries (F.L 𝔭)))) ∧
+    (∀ s : Finset F.FunIdx, AlgebraicIndependent (RatFunc (F.L 𝔭))
+      (fun j : s => (HahnSeries.ofPowerSeries ℤ (F.L 𝔭) (F.funCol (arithEv c) 𝔭 j.1) :
+        LaurentSeries (F.L 𝔭))) → s.card ≤ cd.DeltaN c 𝔭) ∧
+    ∀ (N' : ∀ i, NormData (F.φ i)) (cd' : ClassData F N'), cd'.DeltaN c 𝔭 = cd.DeltaN c 𝔭 := by
+  sorry
+
+/-- **Theorem 11.1 (`joint`), setting (F).** The same with `C` algebraically closed, `ξ_i = x_i` and
+`DeltaF`. -/
+theorem joint_exact_rel {C : Type w} [Field C] [IsAlgClosed C] [Algebra (RatFunc Fq) C]
+    (hP : H_Pink.{w} Fq) (hT : H_Tate.{w} Fq)
+    (F : Family Fq C) (hs : ∀ i, (F.φ i).s = 1) (N : ∀ i, NormData (F.φ i))
+    (cd : ClassData F N) (𝔭 : Ideal (MvPowerSeries (Fin F.n) C)) [𝔭.IsPrime] :
+    (∃ s : Finset F.FunIdx, s.card = cd.DeltaF (fun _ => (0 : C)) 𝔭 ∧
+      AlgebraicIndependent (RatFunc (F.L 𝔭))
+      (fun j : s => (HahnSeries.ofPowerSeries ℤ (F.L 𝔭) (F.funCol relEv 𝔭 j.1) :
+        LaurentSeries (F.L 𝔭)))) ∧
+    (∀ s : Finset F.FunIdx, AlgebraicIndependent (RatFunc (F.L 𝔭))
+      (fun j : s => (HahnSeries.ofPowerSeries ℤ (F.L 𝔭) (F.funCol relEv 𝔭 j.1) :
+        LaurentSeries (F.L 𝔭))) → s.card ≤ cd.DeltaF (fun _ => (0 : C)) 𝔭) ∧
+    ∀ (N' : ∀ i, NormData (F.φ i)) (cd' : ClassData F N'),
+      cd'.DeltaF (fun _ => (0 : C)) 𝔭 = cd.DeltaF (fun _ => (0 : C)) 𝔭 := by
   sorry
 
 /-- **Normalizations exist** (§`sec:norm`): every Drinfeld module over `𝔽_q[T]` with coefficients in
@@ -932,11 +957,9 @@ theorem summable_shiftSeries_coeff {K : Type u} [NormedField K] [Algebra (RatFun
       ∏ i, (((m i).choose (β i) : ℕ) : K) * c i ^ (m i - β i) := by
   sorry
 
-/-- **Non-vacuity of `transfer_arithmetic` with `D₀ > 0`.** For every `C_∞`-like field `K` there are
-a family, centres `c`, a prime `𝔭` of `K⟦X⟧`, an admissible `h` and `D₀ > 0` such that `D₀`
-functional columns are algebraically independent over `L(t)`: all premises of `transfer_arithmetic`
-hold, with a positive `D₀`. (The witness: one Carlitz module, length one, `c = 1`, `𝔭` maximal, `h =
-0`, `D₀ = 1`.) -/
+/-- **Non-vacuity of `transfer_arithmetic` with `D₀ > 0`.** For every `C_∞`-like field `K` all
+premises of `transfer_arithmetic` hold with a positive `D₀`. (The witness: one Carlitz module,
+length one, `c = 1`, `𝔭` maximal, `h = 0`, `D₀ = 1`.) -/
 theorem transfer_hyps_nonvacuous_arith (K : Type*) [NormedField K] [Algebra (RatFunc Fq) K]
     [CinfField Fq K] :
     ∃ (F : Family Fq K) (c : Fin F.n → K) (𝔭 : Ideal (MvPowerSeries (Fin F.n) K))
@@ -948,10 +971,9 @@ theorem transfer_hyps_nonvacuous_arith (K : Type*) [NormedField K] [Algebra (Rat
   sorry
 
 /-- **Non-vacuity of `transfer2_relative` with `d > 0`.** For every algebraically closed `C ⊇ k` in
-`Type u` and every `n > 0` there are a family with `n` inputs, a nonempty collection `𝒟` of power
-series satisfying `FiniteCoeffs`, `AlgEntire` and `D_j ∉ 𝔭` for the prime `𝔭 = 0`, and `NumColHyp`
-with `d = n > 0`: all premises of `transfer2_relative` hold at once (with `h = 0`). (The witness:
-Carlitz modules, lengths one, `𝒟` the nonzero linear forms with coefficients in `k = 𝔽_q(θ)`.) -/
+`Type u` and every `n > 0`, all premises of `transfer2_relative` hold at once with `d = n`, `h = 0`
+and `𝔭 = 0`. (The witness: Carlitz modules, lengths one, `𝒟` the nonzero linear forms with
+coefficients in `k = 𝔽_q(θ)`.) -/
 theorem transfer2_hyps_nonvacuous_rel (C : Type u) [Field C] [IsAlgClosed C]
     [Algebra (RatFunc Fq) C] (n : ℕ) (hn : 0 < n) :
     ∃ (F : Family Fq C) (_ : F.n = n) (J : Type u) (_ : Nonempty J)
@@ -962,10 +984,8 @@ theorem transfer2_hyps_nonvacuous_rel (C : Type u) [Field C] [IsAlgClosed C]
   sorry
 
 /-- **Non-vacuity of `transfer2_arithmetic` with `d > 0`.** For every `C_∞`-like field `K` in `Type
-u`, every `n > 0` and all centres `c ∈ K^n` there are a family with `n` inputs, a nonempty
-collection `𝒟` satisfying `FiniteCoeffs`, `AlgEntire` and `D_j(c + X) ∉ 𝔭` for the prime `𝔭 = 0`,
-and `NumColHyp` with `d = n > 0`: all premises of `transfer2_arithmetic` hold at once (with `h =
-0`). -/
+u`, every `n > 0` and all centres `c ∈ K^n`, all premises of `transfer2_arithmetic` hold at once
+with `d = n`, `h = 0` and `𝔭 = 0`. -/
 theorem transfer2_hyps_nonvacuous_arith (K : Type u) [NormedField K]
     [Algebra (RatFunc Fq) K] [CinfField Fq K] (n : ℕ) (hn : 0 < n) (c : Fin n → K) :
     ∃ (F : Family Fq K) (hF : F.n = n) (J : Type u) (_ : Nonempty J)

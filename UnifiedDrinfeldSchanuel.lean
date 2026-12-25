@@ -138,6 +138,7 @@ public import UnifiedDrinfeldSchanuel.Drinfeld.PhaseCKummerRed
 public import UnifiedDrinfeldSchanuel.Drinfeld.PhaseCKummerRow
 public import UnifiedDrinfeldSchanuel.Drinfeld.PhaseCKummerSpan
 public import UnifiedDrinfeldSchanuel.Drinfeld.PhaseCMain
+public import UnifiedDrinfeldSchanuel.Drinfeld.PhaseCUpper
 public import UnifiedDrinfeldSchanuel.Drinfeld.PhaseCNorm
 public import UnifiedDrinfeldSchanuel.Drinfeld.PhaseCNorthcott
 public import UnifiedDrinfeldSchanuel.Drinfeld.PhaseCNorthcottFrame
@@ -179,6 +180,7 @@ public import UnifiedDrinfeldSchanuel.MixedRank.RankFactorial
 public import UnifiedDrinfeldSchanuel.Results.DrinfeldModules
 public import UnifiedDrinfeldSchanuel.Results.Families
 public import UnifiedDrinfeldSchanuel.Results.FamiliesSupport
+public import UnifiedDrinfeldSchanuel.Results.Joint
 public import UnifiedDrinfeldSchanuel.Results.SingleAndTrees
 public import UnifiedDrinfeldSchanuel.Specialization.Basic
 public import UnifiedDrinfeldSchanuel.Tate.Bridge
