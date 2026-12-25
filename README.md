@@ -2,6 +2,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-lightblue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25572795-blue.svg)](https://doi.org/10.5281/zenodo.25572795)
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-24-000297.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000297&version=1)
 
 This repository contains a Lean 4 / Mathlib formalization of the paper
 *A Unified Schanuel Inequality for Drinfeld Modules*. Every theorem and corollary of the paper
@@ -12,10 +13,12 @@ including Denis's analogue of Schanuel's conjecture for the Carlitz exponential 
 derivatives of every order.
 
 The proofs contain no `sorry`, and each theorem depends only on the axioms `propext`,
-`Classical.choice` and `Quot.sound`. The results on Drinfeld modules of arbitrary rank use two
-published theorems on Galois representations, Pink's open image theorem and the Tate conjecture
-for Drinfeld modules. As in the paper, they are not proved here. They enter the Lean statements
-as explicit hypotheses (see [Hypotheses](#hypotheses)). All other results are unconditional.
+`Classical.choice` and `Quot.sound`. Theorem 1(a), Corollaries 4 and 9 and the bounds with several
+period fields use two published theorems on Galois representations, Pink's open image theorem
+and the Tate conjecture for Drinfeld modules. As in the paper, they are not proved here. They
+enter the Lean statements as explicit hypotheses (see [Hypotheses](#hypotheses)). All other
+results, including Theorem 1(b), Theorem 8 and Denis's conjecture with derivatives, are
+unconditional.
 
 The paper is available as a preprint:
 A. Todorov, *A Unified Schanuel Inequality for Drinfeld Modules*,
@@ -23,6 +26,9 @@ Hexagon preprint [hexagon:2612.05993](https://hexagonmath.org/2612.05993) (2026)
 A PDF copy of the current version is included in this repository as
 [`manuscript/unified-schanuel-inequality-drinfeld-modules.pdf`](manuscript/unified-schanuel-inequality-drinfeld-modules.pdf).
 Theorem numbers below refer to it.
+
+> **Status.** The formalization is registered in Palomar as
+> [entry PALOMAR-2026-12-24-000297, version 1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000297&version=1).
 
 ## Background
 
@@ -84,13 +90,17 @@ is given by $`\phi_T(Z) = \theta Z + \kappa_1 Z^{Q_0} + \cdots + \kappa_r Z^{Q_0
 coefficients $`\kappa_j`$ algebraic over $`k`$ and $`\kappa_r \neq 0`$. Its exponential $`e_\phi`$ is the
 power series with linear term $`Z`$ that satisfies $`e_\phi(\theta Z) = \phi_T(e_\phi(Z))`$. For
 $`l \geq 1`$, the **observation of length $`l`$** at an argument $`u`$ is the tuple formed by $`u`$,
-$`e_\phi(u)`$ and the values at $`u`$ of the quasi-periodic functions of $`\phi`$ together with their
-first $`l - 1`$ coefficient hyperderivatives. The quasi-periodic functions are the entire additive
-series $`\sum_n c_n^{Q_0^j} Z^{Q_0^{n+j}} / (\theta^{Q_0^{n+j}} - \theta)`$ for $`1 \leq j \leq r`$, where
-$`c_n`$ are the coefficients of $`e_\phi`$, and their coefficient hyperderivatives replace the exponent
-$`1`$ of the denominator by $`a + 1`$. For the Carlitz module $`C^{(r)}`$ of
-$`\mathbb{F}_{q^r}`$, with $`C^{(r)}_T(Z) = \theta Z + Z^{q^r}`$ and exponential $`e_r`$, it generates
-the same field as $`u`$ and $`e_r^{[a]}(u)`$ for $`0 \leq a < l`$.
+$`e_\phi(u)`$, and the values at $`u`$ of the entire additive series
+$`\sum_n c_n^{Q_0^j} Z^{Q_0^{n+j}} / (\theta^{Q_0^{n+j}} - \theta)^{a+1}`$ for $`1 \leq j \leq r`$ and
+$`0 \leq a < l`$, where $`c_n`$ are the coefficients of $`e_\phi`$. For $`a = 0`$ these are the
+quasi-periodic functions of $`\phi`$. The values are those at $`t = \theta`$ of the
+$`t`$-hyperderivatives of order $`a`$ of the Frobenius twists of the Anderson generating function
+(see Theorem 8). When the coefficients of $`\phi`$ are separable over $`k`$, the observation
+generates over $`\bar k`$ the same field as $`u`$ together with the hyperderivatives with respect to
+$`\theta`$, of order less than $`l`$, of the coefficients of $`e_\phi`$ and of the quasi-periodic
+functions at $`u`$. For the Carlitz module $`C^{(r)}`$ of $`\mathbb{F}_{q^r}`$, with
+$`C^{(r)}_T(Z) = \theta Z + Z^{q^r}`$ and exponential $`e_r`$, it generates over $`\bar k`$ the same
+field as $`u`$ and $`e_r^{[a]}(u)`$ for $`0 \leq a < l`$.
 
 The arguments $`\xi_1, \ldots, \xi_n`$ vary in a formal family of dimension $`h`$, in one of two
 settings. In setting (N) they are elements of $`\mathbb{C}_\infty`$ plus formal variables, and the

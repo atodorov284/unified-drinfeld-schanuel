@@ -951,7 +951,7 @@ theorem transfer_hyps_nonvacuous_arith (K : Type*) [NormedField K] [Algebra (Rat
 `Type u` and every `n > 0` there are a family with `n` inputs, a nonempty collection `𝒟` of power
 series satisfying `FiniteCoeffs`, `AlgEntire` and `D_j ∉ 𝔭` for the prime `𝔭 = 0`, and `NumColHyp`
 with `d = n > 0`: all premises of `transfer2_relative` hold at once (with `h = 0`). (The witness:
-Carlitz modules, lengths one, `𝒟` the nonzero `𝔽_q`-linear forms.) -/
+Carlitz modules, lengths one, `𝒟` the nonzero linear forms with coefficients in `k = 𝔽_q(θ)`.) -/
 theorem transfer2_hyps_nonvacuous_rel (C : Type u) [Field C] [IsAlgClosed C]
     [Algebra (RatFunc Fq) C] (n : ℕ) (hn : 0 < n) :
     ∃ (F : Family Fq C) (_ : F.n = n) (J : Type u) (_ : Nonempty J)

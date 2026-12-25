@@ -6,11 +6,11 @@ version: "v0.4"
 project:
   name: "A Unified Schanuel Inequality for Drinfeld Modules"
   description: |-
-    Let q be a prime power, let k = F_q(θ), and let C_∞ be the completion of an algebraic closure of F_q((1/θ)). The formalization covers the paper "A Unified Schanuel Inequality for Drinfeld Modules": a lower bound for the transcendence degree of values of exponentials and quasi-periodic functions of Drinfeld modules, together with their coefficient hyperderivatives of every order, which holds for numbers over k (setting (N)) and for formal families over any algebraically closed field (setting (F)), where a family of dimension h contributes h to the bound.
+    Let q be a prime power, let k = F_q(θ), and let C_∞ be the completion of an algebraic closure of F_q((1/θ)). The formalization covers the paper "A Unified Schanuel Inequality for Drinfeld Modules": a lower bound for the transcendence degree of the observations of Drinfeld modules, which holds for numbers over k (setting (N)) and for formal families over any algebraically closed field (setting (F)), where a family of dimension h contributes h to the bound. The observation of length l at an argument u consists of u, the exponential value e_φ(u) and the values at t = θ of the t-hyperderivatives of order less than l of the Frobenius twists of the Anderson generating function of φ at u, which for order zero are the quasi-periodic values. When the coefficients of φ are separable over k, the observation generates over the algebraic closure of k the same field as u together with the hyperderivatives with respect to θ, of order less than l, of the coefficients of the exponential and of the quasi-periodic functions at u. For the Carlitz modules these are the derivatives in Denis's conjecture.
 
-    The principal results are Theorem 1(a), for Drinfeld modules over F_q[T] of any rank, whose bound counts the arguments that are independent over the endomorphism fields modulo periods, Theorem 1(b), for the Carlitz modules of F_{q^r} for several r, with an explicit count, and Theorem 8, which transfers algebraic independence of Anderson generating functions to their values along the backward Frobenius orbit of θ. Consequences include Denis's conjecture with derivatives of every order for the Carlitz exponential e_C (Pellarin, Conjectures 2.1 and 2.2), and the algebraic independence of the iterates e_C(1), e_C(e_C(1)), ... over k.
+    The principal results are Theorem 1(a), for Drinfeld modules over F_q[T] of any rank, whose bound counts the arguments that are independent over the endomorphism fields modulo periods, Theorem 1(b), for the Carlitz modules of F_{q^r} for several r, with an explicit count, and Theorem 8, which bounds the transcendence degree of the observations from below by h plus the transcendence degree over the rational functions in t of the Anderson generating functions and their t-hyperderivatives, where h is the dimension of the family. Its second assertion gives the bound h + d when the functional bound d holds outside the zero sets of a collection of entire series. The proof evaluates along the backward Frobenius orbit of θ. Consequences include Denis's conjecture with derivatives of every order for the Carlitz exponential e_C (Pellarin, Conjectures 2.1 and 2.2), and the algebraic independence of the iterates e_C(1), e_C(e_C(1)), ... over k.
 
-    Theorem 1(a) assumes Pink's open image theorem and the Tate conjecture for Drinfeld modules, which the paper uses as published theorems. They enter the Lean statements as the hypotheses H_Pink and H_Tate, and all other results are unconditional. In setting (N) the statements hold for every complete, algebraically closed, ultrametric field over k with |θ| = q and nonzero constants of norm one, such as C_∞.
+    Theorem 1(a), Corollaries 4 and 9 and the bounds with several period fields assume Pink's open image theorem and the Tate conjecture for Drinfeld modules, which the paper uses as published theorems. They enter the Lean statements as the hypotheses H_Pink and H_Tate. All other results, including Theorem 1(b), Theorem 8 and Denis's conjecture with derivatives, are unconditional. In setting (N) the statements hold for every complete, algebraically closed, ultrametric field over k with |θ| = q and nonzero constants of norm one, such as C_∞.
   authors:
     - "Aleksandar Todorov"
   license: "Apache-2.0"
@@ -72,8 +72,8 @@ sources:
       recover the bounds of his Theorem D. The computation of the functional side for modules
       over F_q[T] adapts his strategy of division points and of separating isogeny classes, with a
       Kummer argument at the prime T (his Sections 4 and 7). The formalized Theorem 1(a) extends
-      this to formal families, to observations of every length (coefficient hyperderivatives of
-      every order) and to endomorphism fields that are inseparable over k. Corollary 9, which is
+      this to formal families, to observations of every length (for modules with coefficients separable over k, these
+      correspond over the algebraic closure of k to coefficient hyperderivatives of every order) and to endomorphism fields that are inseparable over k. Corollary 9, which is
       formalized but not among the Comparator statements, extends his Theorem C.
   - title: "Algebraic Independence of Carlitz Factorial Series and the Carlitz Period"
     authors:
@@ -125,6 +125,16 @@ sources:
     note: >-
       The Tate conjecture for Drinfeld modules, proved by Taguchi and by Tamagawa, in the form
       assumed in Theorem 1(a) as the hypothesis H_Tate.
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-20-000106"
+    relationship: "builds-on"
+    note: >-
+      The Lean formalization of Todorov, Ax-Schanuel for Carlitz Exponentials of Several Ranks.
+      Its main theorem is the case of setting (F) with lengths constant on each rank of Theorem
+      1(b) and Corollary 3 of the paper formalized here, and its Theorem 2 is contained in
+      Theorem 1(b). Both developments come from the same Lean code base, and parts of the
+      earlier development are reused here.
 
 status:
   scope: >-
